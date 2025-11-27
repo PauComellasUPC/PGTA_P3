@@ -1,0 +1,3 @@
+Runway,Total_Expected_Plan,Matched_with_Radar,Missing_from_Radar,Match_Percentage,IAS_850ft_Valid,IAS_850ft_Missing,IAS_850ft_Valid_Pct,IAS_1500ft_Valid,IAS_1500ft_Missing,IAS_1500ft_Valid_Pct,IAS_3500ft_Valid,IAS_3500ft_Missing,IAS_3500ft_Valid_Pct
+LEBL-24L,500,94,406,18.8,88,6,93.62,93,1,98.94,94,0,100.0
+LEBL-06R,27,26,1,96.3,26,0,100.0,26,0,100.0,26,0,100.0

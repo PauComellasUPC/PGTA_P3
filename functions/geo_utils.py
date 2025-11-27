@@ -5,6 +5,23 @@ import math
 from typing import Tuple
 import constants
 
+def geodetic_to_conformal_lat(lat_rad: float) -> float:
+    """
+    Convierte latitud geodésica (WGS84) a latitud conforme.
+    e = 0.0818191908426 (Excentricidad WGS84)
+    """
+    e = 0.0818191908426
+    
+    # Fórmula de latitud conforme
+    # chi = 2 * atan( ((1 - e*sin(lat)) / (1 + e*sin(lat)))^(e/2) * tan(pi/4 + lat/2) ) - pi/2
+    
+    sin_lat = math.sin(lat_rad)
+    term1 = ((1 - e * sin_lat) / (1 + e * sin_lat)) ** (e / 2)
+    term2 = math.tan(math.pi / 4 + lat_rad / 2)
+    
+    chi = 2 * math.atan(term1 * term2) - math.pi / 2
+    return chi
+
 def geodetic_to_stereographic(lat: float, lon: float,
                               lat0: float = constants.TMA_CENTER_LAT,
                               lon0: float = constants.TMA_CENTER_LON,
@@ -20,18 +37,25 @@ def geodetic_to_stereographic(lat: float, lon: float,
     lon_rad = math.radians(lon)
     lat0_rad = math.radians(lat0)
     lon0_rad = math.radians(lon0)
+    
+    # Convertir a latitud conforme
+    chi = geodetic_to_conformal_lat(lat_rad)
+    chi0 = geodetic_to_conformal_lat(lat0_rad)
 
-    # Estereográfica Translib/geoutils (diap. 42)
+    # Estereográfica Esférica usando Latitud Conforme
     dlon = lon_rad - lon0_rad
-    denominator = 1 + math.sin(lat0_rad) * math.sin(lat_rad) + \
-                  math.cos(lat0_rad) * math.cos(lat_rad) * math.cos(dlon)
+    
+    # Usamos chi en lugar de lat_rad para la proyección esférica
+    denominator = 1 + math.sin(chi0) * math.sin(chi) + \
+                  math.cos(chi0) * math.cos(chi) * math.cos(dlon)
+                  
     if abs(denominator) < 1e-10:
         raise ValueError(f"Denominador muy pequeño en proyección: {denominator}")
 
     k = (2 * R) / denominator
-    x = k * math.cos(lat_rad) * math.sin(dlon)
-    y = k * (math.cos(lat0_rad) * math.sin(lat_rad) -
-             math.sin(lat0_rad) * math.cos(lat_rad) * math.cos(dlon))
+    x = k * math.cos(chi) * math.sin(dlon)
+    y = k * (math.cos(chi0) * math.sin(chi) -
+             math.sin(chi0) * math.cos(chi) * math.cos(dlon))
     return x, y
 
 def calculate_distance_2d(x1: float, y1: float, x2: float, y2: float) -> float:

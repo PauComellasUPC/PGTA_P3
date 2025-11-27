@@ -94,12 +94,12 @@ def main_turns_pipeline():
         g[["Time", "lat", "lon", "Hft"]].to_csv(out_path, index=False)
 
     # Generar KML con todas las curvas detectadas
-    #kml_path = "Outputs/all_turns.kml"
-    #build_kml_for_all_turns(df_joined, df_turns, kml_path)
+    kml_path = "Outputs/all_turns.kml"
+    build_kml_for_all_turns(df_joined, df_turns, kml_path)
 
     # Abrir en Google Earth
-    #abs_kml = os.path.abspath(kml_path)
-    #webbrowser.open(f"file://{abs_kml}")
+    abs_kml = os.path.abspath(kml_path)
+    webbrowser.open(f"file://{abs_kml}")
     #print("KML generado correctamente:", abs_kml)
 
 

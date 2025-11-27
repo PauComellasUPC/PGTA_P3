@@ -187,7 +187,42 @@ def extract_IAS_by_altitude_single_line(df_joined: pd.DataFrame, altitudes_ft=[8
     return df_result
 
 
+
 # --- Guardar resultados ---
 def save_results_csv(df_results: pd.DataFrame, output_path: str):
     df_results.to_csv(output_path, index=False)
+
+
+# --- Estadísticas de cobertura IAS ---
+def calculate_ias_coverage_stats(df_results: pd.DataFrame, total_expected: int, runway_name: str) -> dict:
+    """
+    Calcula estadísticas de cobertura de datos IAS.
+    """
+    matched_count = len(df_results)
+    missing_match_count = total_expected - matched_count
+    
+    stats = {
+        "Runway": runway_name,
+        "Total_Expected_Plan": total_expected,
+        "Matched_with_Radar": matched_count,
+        "Missing_from_Radar": missing_match_count,
+        "Match_Percentage": round((matched_count / total_expected * 100), 2) if total_expected > 0 else 0
+    }
+
+    # Identificar columnas de IAS
+    ias_cols = [c for c in df_results.columns if c.startswith("IAS_") and c.endswith("ft")]
+    
+    for col in ias_cols:
+        valid_count = df_results[col].notna().sum()
+        missing_count = df_results[col].isna().sum()
+        total_rows = len(df_results)
+        
+        # Porcentaje respecto a los que sí cruzaron (matched)
+        valid_pct = round((valid_count / total_rows * 100), 2) if total_rows > 0 else 0
+        
+        stats[f"{col}_Valid"] = valid_count
+        stats[f"{col}_Missing"] = missing_count
+        stats[f"{col}_Valid_Pct"] = valid_pct
+
+    return stats
 

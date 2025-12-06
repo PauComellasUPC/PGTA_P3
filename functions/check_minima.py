@@ -141,7 +141,7 @@ def print_violations_summary(df_with_violations: pd.DataFrame):
     if len(twr_viols) > 0:
         print("\n--- INCUMPLIMIENTOS EN TWR ---")
         for _, row in twr_viols.iterrows():
-            print(f"{row['callsign_preceding']} → {row['callsign_following']}: "
+            print(f"{row['callsign_preceding']} -> {row['callsign_following']}: "
                   f"{row['distance_twr_nm']:.2f} NM @ {row['time_twr']}")
     
     # Incumplimientos en TMA
@@ -149,7 +149,7 @@ def print_violations_summary(df_with_violations: pd.DataFrame):
     if len(tma_viols) > 0:
         print("\n--- INCUMPLIMIENTOS EN TMA ---")
         for _, row in tma_viols.iterrows():
-            print(f"{row['callsign_preceding']} → {row['callsign_following']}: "
+            print(f"{row['callsign_preceding']} -> {row['callsign_following']}: "
                   f"{row['distance_tma_nm']:.2f} NM @ {row['time_tma']}")
     
     # Incumplimientos en ambas zonas
@@ -159,7 +159,7 @@ def print_violations_summary(df_with_violations: pd.DataFrame):
     if len(both_viols) > 0:
         print("\n--- INCUMPLIMIENTOS EN AMBAS ZONAS ---")
         for _, row in both_viols.iterrows():
-            print(f"{row['callsign_preceding']} → {row['callsign_following']}: "
+            print(f"{row['callsign_preceding']} -> {row['callsign_following']}: "
                   f"TWR={row['distance_twr_nm']:.2f} NM, TMA={row['distance_tma_nm']:.2f} NM")
     
     print("="*70)

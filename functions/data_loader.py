@@ -1,251 +1,298 @@
 """
-data_loader.py - Funciones para cargar y procesar datos CSV
+data_loader.py - Centralized data loading and filtering for P3 pipeline
 Proyecto 3 - PGTA
 """
 
-from datetime import datetime
-from typing import List
 import pandas as pd
-import math
-from functions.geo_utils import geodetic_to_stereographic
-from models.DataItems import DataItem
+import numpy as np
+import os
+from typing import Tuple, Optional, List
+import constants
+
+# Allowed runways for analysis
+ALLOWED_RUNWAYS = ['LEBL-24L', 'LEBL-06R']
 
 
-def parse_value(value):
+def load_and_filter_data(
+    radar_path: str = "Inputs/P3_04h_08h_with_xy.csv",
+    plan_path: str = "Inputs/P3_DEP_LEBL.xlsx",
+    verbose: bool = True
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
-    Parsea valores que pueden ser 'NV', NaN, o numéricos con comas decimales.
-    Maneja formato CSV español (comas como decimales).
+    Load radar and flight plan data, filtering for allowed runways only.
+    
+    Args:
+        radar_path: Path to radar CSV file
+        plan_path: Path to flight plan Excel file
+        verbose: Whether to print loading information
+        
+    Returns:
+        Tuple of (filtered_radar_df, flight_plan_df)
     """
-    if value is None:
-        return None
+    if verbose:
+        print("Loading and filtering data...")
+        print(f"  Allowed runways: {ALLOWED_RUNWAYS}")
     
-    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
-        return None
+    # Load flight plan
+    if not os.path.exists(plan_path):
+        raise FileNotFoundError(f"Flight plan not found: {plan_path}")
     
-    if isinstance(value, (int, float)) and not math.isnan(value):
-        return float(value)
+    df_plan = pd.read_excel(plan_path)
     
-    if isinstance(value, str):
-        value_clean = value.strip().upper()
+    if verbose:
+        print(f"  Loaded {len(df_plan)} flight plans")
+    
+    # Normalize callsigns
+    df_plan['callsign_norm'] = df_plan['Indicativo'].astype(str).str.strip().str.upper()
+    
+    # Exclude specific callsigns that don't depart from studied runways
+    EXCLUDED_CALLSIGNS = []
+    df_plan = df_plan[~df_plan['callsign_norm'].isin(EXCLUDED_CALLSIGNS)]
+    
+    # Sort by date and time if available to ensure consistent ordering for duplicates
+    sort_cols = []
+    if 'Fecha' in df_plan.columns:
+        sort_cols.append('Fecha')
+    if 'Hora' in df_plan.columns:
+        sort_cols.append('Hora')
+    
+    if sort_cols:
+        if verbose:
+            print(f"  Sorting flight plan by {sort_cols}...")
+        df_plan = df_plan.sort_values(sort_cols)
+    
+    # === HANDLE DUPLICATE CALLSIGNS FIRST (before runway filtering) ===
+    # Some aircraft depart multiple times, potentially from different runways.
+    # We need to create unique IDs for each departure BEFORE filtering by runway.
+    
+    # Find duplicates
+    duplicates = df_plan[df_plan.duplicated(subset=['callsign_norm'], keep=False)]
+    if not duplicates.empty:
+        if verbose:
+            print(f"  Found {len(duplicates)} flights with duplicate callsigns.")
+            print(f"  Creating unique IDs for each departure...")
         
-        if value_clean in ['NV', '', 'NA', 'NULL', 'NONE', '-']:
-            return None
+        # Create a unique ID by combining callsign with a counter
+        # Use groupby + cumcount to assign sequential numbers
+        df_plan['callsign_suffix'] = df_plan.groupby('callsign_norm').cumcount() + 1
         
-        try:
-            result = float(value.strip().replace(',', '.'))
-            return result if not (math.isnan(result) or math.isinf(result)) else None
-        except (ValueError, AttributeError):
-            return None
+        # Create unique callsign only for duplicates
+        df_plan['callsign_unique'] = df_plan.apply(
+            lambda row: f"{row['callsign_norm']}_{row['callsign_suffix']}" 
+            if row['callsign_norm'] in duplicates['callsign_norm'].values 
+            else row['callsign_norm'],
+            axis=1
+        )
+        
+        # Store original callsign for reference
+        df_plan['callsign_original'] = df_plan['callsign_norm']
+        
+        # Update callsign_norm to use unique IDs
+        df_plan['callsign_norm'] = df_plan['callsign_unique']
+        
+        # Drop temporary column
+        df_plan = df_plan.drop(columns=['callsign_suffix', 'callsign_unique'])
+        
+        if verbose:
+            print(f"  Created unique IDs for {len(duplicates)} duplicate flights")
+    
+    # === NOW FILTER BY RUNWAY (after splitting) ===
+    # This ensures that if ICC03_1 is from 24L and ICC03_2 is from 25R,
+    # only ICC03_1 will be kept
+    df_plan_filtered = df_plan[df_plan['PistaDesp'].isin(ALLOWED_RUNWAYS)].copy()
+    
+    if verbose:
+        print(f"  Filtered to {len(df_plan_filtered)} flights on runways {ALLOWED_RUNWAYS}")
+        for runway in ALLOWED_RUNWAYS:
+            count = len(df_plan_filtered[df_plan_filtered['PistaDesp'] == runway])
+            print(f"    - {runway}: {count} flights")
+    
+    # Get valid callsigns (now unique)
+    # Note: Radar data still has original callsigns, so we need to match them carefully
+    valid_original_callsigns = set(df_plan_filtered['callsign_original'].unique()) if 'callsign_original' in df_plan_filtered.columns else set(df_plan_filtered['callsign_norm'].unique())
+    
+    # Load radar data
+    if not os.path.exists(radar_path):
+        raise FileNotFoundError(f"Radar data not found: {radar_path}")
+    
+    df_radar = pd.read_csv(radar_path, low_memory=False)
+    
+    if verbose:
+        print(f"  Loaded {len(df_radar)} radar records")
+    
+    # Normalize callsigns in radar data
+    if 'TI' in df_radar.columns:
+        df_radar['callsign'] = df_radar['TI'].astype(str).str.strip().str.upper()
+    elif 'callsign' not in df_radar.columns:
+        raise ValueError("Radar data must have 'TI' or 'callsign' column")
+    
+    # Filter radar data for valid callsigns (using original callsigns)
+    df_radar_filtered = df_radar[df_radar['callsign'].isin(valid_original_callsigns)].copy()
+    
+    if verbose:
+        print(f"  Filtered to {len(df_radar_filtered)} radar records for allowed runways")
+    if verbose:
+        print(f"  Filtered to {len(df_radar_filtered)} radar records for allowed runways")
+    
+    # === SPLIT RADAR DATA FOR DUPLICATE CALLSIGNS ===
+    # Now we need to apply the same unique IDs (e.g. _1, _2) to the radar data
+    # so we can distinguish between the valid departure and the invalid one.
+    if 'callsign_original' in df_plan_filtered.columns:
+        # Get list of callsigns that were split
+        split_callsigns = df_plan_filtered[df_plan_filtered['callsign_norm'] != df_plan_filtered['callsign_original']]
+        original_to_split = split_callsigns['callsign_original'].unique()
+        
+        if len(original_to_split) > 0:
+            if verbose:
+                print(f"  Splitting radar data for {len(original_to_split)} duplicate callsigns...")
+            
+            # Ensure radar data is sorted by time
+            if 'Time' in df_radar_filtered.columns:
+                # Create temporary timestamp for sorting and gap detection
+                # Using a dummy date ensures we can calculate differences correctly
+                df_radar_filtered['temp_time'] = pd.to_datetime(df_radar_filtered['Time'], format='%H:%M:%S', errors='coerce')
+                
+                # Sort by callsign and time
+                df_radar_filtered = df_radar_filtered.sort_values(['callsign', 'temp_time'])
+                
+                # Iterate through each original callsign that needs splitting
+                for original_cs in original_to_split:
+                    # Get indices for this callsign
+                    mask = df_radar_filtered['callsign'] == original_cs
+                    if not mask.any():
+                        continue
+                    
+                    # Get the subset
+                    subset = df_radar_filtered[mask].copy()
+                    
+                    # Calculate time differences to find gaps
+                    time_diff = subset['temp_time'].diff().dt.total_seconds()
+                    time_diff = time_diff.fillna(0)
+                    
+                    # Identify flight IDs (1, 2, 3...)
+                    flight_ids = (time_diff > 1800).cumsum() + 1
+                    subset['flight_id'] = flight_ids
+                    
+                    # Get plan entries for this callsign to match against
+                    plan_entries = df_plan_filtered[df_plan_filtered['callsign_original'] == original_cs].copy()
+                    # Keep track of which plan entries have been used
+                    plan_entries['used'] = False
+                    
+                    # Iterate through each detected radar track
+                    for fid, group in subset.groupby('flight_id'):
+                        # Determine runway geometrically
+                        # Use first point
+                        start_lat = group.iloc[0]['LAT']
+                        start_lon = group.iloc[0]['LON']
+                        
+                        # Simple squared Euclidean distance is enough for comparison
+                        dist_24l = (start_lat - constants.THR_24L_LAT)**2 + (start_lon - constants.THR_24L_LON)**2
+                        dist_06r = (start_lat - constants.THR_06R_LAT)**2 + (start_lon - constants.THR_06R_LON)**2
+                        
+                        detected_runway = 'LEBL-24L' if dist_24l < dist_06r else 'LEBL-06R'
+                        
+                        # Find matching plan entry
+                        # 1. Try to find unused entry with matching runway
+                        match = plan_entries[
+                            (plan_entries['PistaDesp'] == detected_runway) & 
+                            (~plan_entries['used'])
+                        ]
+                        
+                        if not match.empty:
+                            # Found match by runway
+                            matched_row = match.iloc[0]
+                            new_id = matched_row['callsign_norm']
+                            # Mark as used
+                            plan_entries.loc[matched_row.name, 'used'] = True
+                        else:
+                            # No match by runway (or all used), try any unused entry (fallback to order)
+                            fallback = plan_entries[~plan_entries['used']]
+                            if not fallback.empty:
+                                matched_row = fallback.iloc[0]
+                                new_id = matched_row['callsign_norm']
+                                plan_entries.loc[matched_row.name, 'used'] = True
+                            else:
+                                # No entries left? Should not happen if counts match
+                                # Fallback to constructing ID manually
+                                new_id = f"{original_cs}_{fid}"
+                        
+                        # Assign new ID to the group in the main dataframe
+                        df_radar_filtered.loc[group.index, 'callsign'] = new_id
+                        
+                        # Assign new ID to the group in the main dataframe
+                        df_radar_filtered.loc[group.index, 'callsign'] = new_id
+                
+                # Drop temp column
+                df_radar_filtered = df_radar_filtered.drop(columns=['temp_time'])
+                
+                # === FINAL FILTERING OF RADAR DATA ===
+                # Now that radar data has unique IDs (e.g. ICC03_1, ICC03_2),
+                # we can filter it to match exactly what's in df_plan (e.g. only ICC03_1)
+                valid_unique_callsigns = set(df_plan_filtered['callsign_norm'].unique())
+                df_radar_filtered = df_radar_filtered[df_radar_filtered['callsign'].isin(valid_unique_callsigns)].copy()
+                
+                if verbose:
+                    print(f"  Refiltered radar data to {len(df_radar_filtered)} records (matching unique IDs)")
+    
+    # Add 'Indicativo' column for backward compatibility with analysis scripts
+    # that expect this column name instead of 'callsign_norm'
+    df_plan_filtered['Indicativo'] = df_plan_filtered['callsign_norm']
+    
+    return df_radar_filtered, df_plan_filtered
+
+
+def get_runway_for_callsign(callsign: str, df_plan: pd.DataFrame) -> Optional[str]:
+    """
+    Get the runway for a given callsign from flight plan data.
+    
+    Args:
+        callsign: Aircraft callsign (normalized)
+        df_plan: Flight plan DataFrame
+        
+    Returns:
+        Runway string or None if not found
+    """
+    if 'callsign_norm' not in df_plan.columns:
+        df_plan['callsign_norm'] = df_plan['Indicativo'].astype(str).str.strip().str.upper()
+    
+    match = df_plan[df_plan['callsign_norm'] == callsign]
+    
+    if len(match) > 0:
+        return match.iloc[0]['PistaDesp']
     
     return None
 
 
-def parse_time_string(time_str: str) -> float:
+def filter_by_runways(
+    df: pd.DataFrame,
+    df_plan: pd.DataFrame,
+    callsign_col: str = 'callsign',
+    runways: List[str] = None
+) -> pd.DataFrame:
     """
-    Parsea string de tiempo a segundos desde medianoche.
-    Soporta formatos: HH:MM:SS y HH:MM:SS:ffffff
-    """
-    try:
-        t = datetime.strptime(time_str, "%H:%M:%S:%f")
-        return t.hour * 3600 + t.minute * 60 + t.second + t.microsecond / 1e6
-    except ValueError:
-        try:
-            t = datetime.strptime(time_str, "%H:%M:%S")
-            return t.hour * 3600 + t.minute * 60 + t.second
-        except ValueError:
-            print(f"⚠️  Formato de tiempo no reconocido: {time_str}")
-            return 0.0
-
-
-def parse_csv_to_dataitem_list(csv_file: str) -> List[DataItem]:
-    """
-    Lee el archivo CSV decodificado y crea lista de objetos DataItem.
+    Filter a DataFrame to include only flights from specified runways.
     
     Args:
-        csv_file: Ruta al archivo CSV con datos CAT048 decodificados
-    
+        df: DataFrame to filter (must have callsign column)
+        df_plan: Flight plan DataFrame with runway information
+        callsign_col: Name of callsign column in df
+        runways: List of allowed runways (default: ALLOWED_RUNWAYS)
+        
     Returns:
-        Lista de objetos DataItem con callsign válido
+        Filtered DataFrame
     """
-    print(f"Cargando datos desde {csv_file}...")
-    df = pd.read_csv(csv_file, sep=';')
+    if runways is None:
+        runways = ALLOWED_RUNWAYS
     
-    print(f"Columnas disponibles: {list(df.columns)}")
-    print(f"Total filas en CSV: {len(df)}")
+    # Ensure flight plan has normalized callsigns
+    if 'callsign_norm' not in df_plan.columns:
+        df_plan['callsign_norm'] = df_plan['Indicativo'].astype(str).str.strip().str.upper()
     
-    data_items = []
-    stats = {
-        'no_callsign': 0,
-        'no_coords': 0,
-        'on_ground': 0,
-        'errors': 0,
-        'valid': 0
-    }
+    # Filter flight plan for allowed runways
+    df_plan_filtered = df_plan[df_plan['PistaDesp'].isin(runways)]
     
-    for idx, row in df.iterrows():
-        try:
-            # CRÍTICO: Verificar callsign PRIMERO
-            callsign_value = str(row.get('TI', '')).strip()
-            
-            if not callsign_value or callsign_value.lower() in ['nan', '', 'none']:
-                stats['no_callsign'] += 1
-                continue
-            
-            # Parsear valores numéricos
-            lat = parse_value(row.get('LAT', 0))
-            lon = parse_value(row.get('LON', 0))
-            h = parse_value(row.get('H(m)', 0))
-            
-            # Validar coordenadas esenciales
-            if lat is None or lon is None or lat == 0 or lon == 0:
-                stats['no_coords'] += 1
-                continue
-            
-            # IMPORTANTE: Filtrar aeronaves on-ground
-            flight_status = str(row.get('STAT', '')).strip()
-            if 'ground' in flight_status.lower():
-                stats['on_ground'] += 1
-                continue  # ← CORREGIDO: Saltar SIEMPRE si on-ground
-            
-            # Parsear tiempo
-            time_str = str(row.get('Time', '0'))
-            time = parse_time_string(time_str)
-            
-            # Parsear otros campos
-            rho = parse_value(row.get('RHO', 0))
-            theta = parse_value(row.get('THETA', 0))
-            fl = parse_value(row.get('FL', None))
-            
-            # Parsear QNH si está disponible (del BDS 4.0 BP)
-            bp = parse_value(row.get('BP', None))
-            
-            # *** CORREGIDO: Validar rango de QNH ***
-            qnh = 1013.25  # Default QNE
-            if bp is not None and 900 < bp < 1100:  # Rango válido de presión
-                qnh = bp
-            
-            ra = parse_value(row.get('RA', None))
-            tta = parse_value(row.get('TTA', None))
-            gs = parse_value(row.get('GS', None))
-            tar = parse_value(row.get('TAR', None))
-            tas = parse_value(row.get('TAS', None))
-            hdg = parse_value(row.get('HDG', None))
-            ias = parse_value(row.get('IAS', None))
-            bar = parse_value(row.get('BAR', None))
-            ivv = parse_value(row.get('IVV', None))
-            
-            # Crear DataItem
-            item = DataItem(
-                time=float(time),
-                track_number=int(row.get('TN', 0)) if pd.notna(row.get('TN')) else 0,
-                callsign=callsign_value,
-                target_address=str(row.get('TA', '')).strip() if pd.notna(row.get('TA')) else None,
-                mode_3a=str(row.get('Mode3/A', '')).strip() if pd.notna(row.get('Mode3/A')) else None,
-                rho=float(rho) if rho is not None else 0,
-                theta=float(theta) if theta is not None else 0,
-                lat=float(lat),
-                lon=float(lon),
-                h=float(h) if h is not None else 0,
-                fl=float(fl) if fl is not None else None,
-                flight_status=flight_status,
-                bds40_bp=float(bp) if bp is not None else None,
-                bds50_roll_angle=float(ra) if ra is not None else None,
-                bds50_true_track_angle=float(tta) if tta is not None else None,
-                bds50_ground_speed=float(gs) if gs is not None else None,
-                bds50_track_angle_rate=float(tar) if tar is not None else None,
-                bds50_true_airspeed=float(tas) if tas is not None else None,
-                bds60_magnetic_heading=float(hdg) if hdg is not None else None,
-                bds60_indicated_airspeed=float(ias) if ias is not None else None,
-                bds60_barometric_altitude_rate=float(bar) if bar is not None else None,
-                bds60_inertial_vertical_velocity=float(ivv) if ivv is not None else None,
-            )
-
-            # Calcular coordenadas proyectadas
-            x, y = geodetic_to_stereographic(item.lat, item.lon)
-            item.x = x
-            item.y = y
-
-            # CORRECCIÓN QNH CORRECTA
-            if item.fl is not None:
-                # Convertir FL a pies
-                fl_feet = item.fl * 100
-                
-                # Por DEBAJO de 6000 ft: Aplicar corrección QNH
-                if fl_feet <= 6000:
-                    # Corrección: 1 hPa ≈ 27 pies
-                    qnh_correction = (qnh - 1013.25) * 27
-                    item.barometric_altitude = fl_feet + qnh_correction
-                else:
-                    # Por ENCIMA de 6000 ft: Usar FL directamente (ya está en QNE)
-                    item.barometric_altitude = fl_feet
-            else:
-                # Si no hay FL, usar H(m) convertido a pies
-                item.barometric_altitude = item.h
-            
-            # *** CRÍTICO: AÑADIR ITEM A LA LISTA ***
-            data_items.append(item)
-            stats['valid'] += 1
-            
-        except Exception as e:
-            stats['errors'] += 1
-            if stats['errors'] <= 5:
-                print(f"⚠️  Error fila {idx}: {str(e)}")
+    # Get valid callsigns
+    valid_callsigns = set(df_plan_filtered['callsign_norm'].unique())
     
-    # Resumen
-    print(f"\n✓ Procesamiento completado:")
-    print(f"  - Registros válidos: {stats['valid']}")
-    print(f"  - Sin callsign: {stats['no_callsign']}")
-    print(f"  - Sin coordenadas: {stats['no_coords']}")
-    print(f"  - On-ground (filtrados): {stats['on_ground']}")
-    print(f"  - Errores: {stats['errors']}")
-    
-    # Debug: Callsigns únicos
-    unique_callsigns = set([item.callsign for item in data_items])
-    print(f"✓ Callsigns únicos: {len(unique_callsigns)}")
-    if len(unique_callsigns) > 0:
-        sample = sorted(list(unique_callsigns))[:10]
-        print(f"  Ejemplos: {', '.join(sample)}")
-    
-    return data_items
-
-
-def filter_data_items(data_items: List[DataItem]) -> List[DataItem]:
-    """
-    Aplica filtros geográficos y de altitud (diapositivas 33-34).
-    """
-    filtered = []
-    stats = {
-        'total': len(data_items),
-        'geo': 0,
-        'alt': 0,
-        'fl': 0,
-        'passed': 0
-    }
-    
-    for item in data_items:
-        # Filtro geográfico
-        if not item.is_in_geographic_filter():
-            stats['geo'] += 1
-            continue
-        
-        # Filtro altitud
-        if item.barometric_altitude and item.barometric_altitude > 6000:
-            stats['alt'] += 1
-            continue
-        
-        # Filtro FL válido
-        if item.fl is None:
-            stats['fl'] += 1
-            continue
-        
-        filtered.append(item)
-        stats['passed'] += 1
-    
-    print(f"\n✓ Filtros aplicados:")
-    print(f"  - Total entrada: {stats['total']}")
-    print(f"  - Filtrados geografía: {stats['geo']}")
-    print(f"  - Filtrados altitud: {stats['alt']}")
-    print(f"  - Filtrados FL: {stats['fl']}")
-    print(f"  - RESULTADO: {stats['passed']} registros")
-    
-    return filtered
+    # Filter input DataFrame
+    return df[df[callsign_col].isin(valid_callsigns)].copy()

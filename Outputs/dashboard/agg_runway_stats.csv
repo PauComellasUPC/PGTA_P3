@@ -1,0 +1,3 @@
+runway_1,twr_distance_nm_count,twr_distance_nm_mean,twr_distance_nm_std,twr_distance_nm_min,twr_distance_nm_max,tma_distance_nm_count,tma_distance_nm_mean,tma_distance_nm_std,tma_distance_nm_min,tma_distance_nm_max,radar_violation_twr_sum,radar_violation_tma_sum,wake_violation_twr_sum,wake_violation_tma_sum,loa_violation_sum
+LEBL-06R,22,5.588512391471118,1.6366022615910474,3.798037948298732,10.85310124148214,19,5.343669833278057,1.1837656278819997,3.901689986946284,8.012154507330663,0,0,0,0,0
+LEBL-24L,82,4.372886660840562,1.277215834540483,2.5995217229877308,9.423810380675668,63,4.300059251720072,1.213920873949631,2.639943233380643,8.280941191373385,8,5,0,0,12

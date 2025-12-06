@@ -36,11 +36,11 @@ class SameSIDPair:
                         self.sid_preceding not in ['NO_SID', '', None])
     
     def __repr__(self):
-        status = "✓ Misma SID" if self.same_sid else "✗ SIDs diferentes"
-        return f"SameSIDPair({self.callsign_preceding} → {self.callsign_following}: {status})"
+        status = "[OK] Misma SID" if self.same_sid else "[X] SIDs diferentes"
+        return f"SameSIDPair({self.callsign_preceding} -> {self.callsign_following}: {status})"
     
     def __str__(self):
         if self.same_sid:
-            return f"{self.callsign_preceding} → {self.callsign_following} [{self.sid_preceding}]"
+            return f"{self.callsign_preceding} -> {self.callsign_following} [{self.sid_preceding}]"
         else:
-            return f"{self.callsign_preceding} [{self.sid_preceding}] → {self.callsign_following} [{self.sid_following}]"
+            return f"{self.callsign_preceding} [{self.sid_preceding}] -> {self.callsign_following} [{self.sid_following}]"

@@ -65,9 +65,9 @@ def compute_distance(
     """
 
     # 0) Asegurar columna temporal numérica
-    print("  → Verificando formato de tiempo...")
+    print("  -> Verificando formato de tiempo...")
     if df_xy[time_col].dtype == 'object':
-        print("  → Convirtiendo tiempo de string a segundos...")
+        print("  -> Convirtiendo tiempo de string a segundos...")
         df_xy = df_xy.copy()
         df_xy['time_seconds'] = df_xy[time_col].apply(time_str_to_seconds)
         time_col_numeric = 'time_seconds'
@@ -75,7 +75,7 @@ def compute_distance(
         time_col_numeric = time_col
 
     # 1) Leer Excel de programa de salidas
-    print(f"  → Leyendo orden de despegues desde {excel_path}...")
+    print(f"  -> Leyendo orden de despegues desde {excel_path}...")
     df_order = pd.read_excel(excel_path, sheet_name="Hoja1")
 
     # Normalización y diccionarios de mapeo
@@ -100,7 +100,7 @@ def compute_distance(
     valid_callsigns = set(df_order['Indicativo_norm'])
     df_filtered = df_xy[df_xy[callsign_col].isin(valid_callsigns)].copy()
 
-    print(f"  → Vuelos válidos encontrados en radar: {len(df_filtered[callsign_col].unique())}")
+    print(f"  -> Vuelos válidos encontrados en radar: {len(df_filtered[callsign_col].unique())}")
 
     # Añadir metadatos por vuelo
     df_filtered['id'] = df_filtered[callsign_col].map(callsign_to_id)
@@ -114,7 +114,7 @@ def compute_distance(
     sorted_ids = sorted(df_filtered['id'].dropna().unique())
     pairs = [(sorted_ids[i], sorted_ids[i+1]) for i in range(len(sorted_ids)-1)]
 
-    print(f"  → Parejas consecutivas a analizar: {len(pairs)}")
+    print(f"  -> Parejas consecutivas a analizar: {len(pairs)}")
 
     # Inverso id->callsign
     id_to_callsign = {v: k for k, v in callsign_to_id.items()}
@@ -160,7 +160,7 @@ def compute_distance(
         elif runway_prec == 'LEBL-06R':
             thr_lat, thr_lon = constants.THR_06R_LAT, constants.THR_06R_LON
         else:
-            print(f"  ⚠ Pista desconocida para {callsign_prec}: {runway_prec}")
+            print(f"  ! Pista desconocida para {callsign_prec}: {runway_prec}")
             pairs_skipped_filter += 1
             continue
 
@@ -225,8 +225,8 @@ def compute_distance(
         merged['distance_nm'] = d_pair
         merged['distance_to_threshold_preceding'] = d_thr_p
         merged['distance_to_threshold_following'] = d_thr_f
-        merged['is_moving_away_preceding'] = merged['distance_to_threshold_preceding'].diff() > 0
-        merged['is_moving_away_following'] = merged['distance_to_threshold_following'].diff() > 0
+        merged['is_moving_away_preceding'] = merged['distance_to_threshold_preceding'].diff().fillna(0.1) > 0
+        merged['is_moving_away_following'] = merged['distance_to_threshold_following'].diff().fillna(0.1) > 0
         merged['both_beyond_threshold'] = (
             (merged['distance_to_threshold_preceding'] > threshold_twr_nm) &
             (merged['distance_to_threshold_following'] > threshold_twr_nm) &
@@ -261,15 +261,15 @@ def compute_distance(
         pairs_processed += 1
 
     if not results:
-        print("  ⚠ No se encontraron parejas válidas con datos simultáneos")
+        print("  ! No se encontraron parejas válidas con datos simultáneos")
         return pd.DataFrame()
 
     df_distances = pd.concat(results, ignore_index=True)
     df_distances = df_distances.sort_values(by=[time_col_numeric]).reset_index(drop=True)
 
     print(f"  ✓ Parejas procesadas: {pairs_processed}")
-    print(f"  ⚠ Parejas sin solapamiento temporal: {pairs_skipped_no_overlap}")
-    print(f"  ⚠ Parejas filtradas (runway/SID): {pairs_skipped_filter}")
+    print(f"  ! Parejas sin solapamiento temporal: {pairs_skipped_no_overlap}")
+    print(f"  ! Parejas filtradas (runway/SID): {pairs_skipped_filter}")
     print(f"  ✓ Total de registros de distancia: {len(df_distances)}")
 
     return df_distances
@@ -314,7 +314,7 @@ def get_twr_tma_distances(df_distances: pd.DataFrame) -> pd.DataFrame:
         
         if len(valid_detections) == 0:
             # No hay detecciones válidas, intentar usar todas las detecciones
-            print(f"  ⚠ Pareja {id_prec}→{id_foll}: Sin detecciones con ambos > 0.5 NM, usando todas")
+            print(f"  ! Pareja {id_prec}->{id_foll}: Sin detecciones con ambos > 0.5 NM, usando todas")
             valid_detections = group.copy()
             pairs_without_valid_detections += 1
         
@@ -362,8 +362,8 @@ def get_twr_tma_distances(df_distances: pd.DataFrame) -> pd.DataFrame:
     df_result = pd.DataFrame(results)
     df_result = df_result.sort_values('id_preceding').reset_index(drop=True)
     
-    print(f"\n  → Distancias TWR/TMA calculadas para {len(df_result)} parejas")
+    print(f"\n  -> Distancias TWR/TMA calculadas para {len(df_result)} parejas")
     if pairs_without_valid_detections > 0:
-        print(f"  ⚠ {pairs_without_valid_detections} parejas sin detecciones válidas > 0.5 NM")
+        print(f"  ! {pairs_without_valid_detections} parejas sin detecciones válidas > 0.5 NM")
     
     return df_result

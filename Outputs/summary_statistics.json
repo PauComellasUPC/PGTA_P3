@@ -1,0 +1,86 @@
+{
+  "total_pairs": 104,
+  "by_runway": {
+    "LEBL-06R": {
+      "total_pairs": 22,
+      "radar_twr_violations": 0,
+      "radar_tma_violations": 0,
+      "wake_twr_violations": 0,
+      "wake_tma_violations": 0,
+      "loa_violations": 0,
+      "twr_distance_mean": 5.5885123914711174,
+      "twr_distance_std": 1.6366022615910476,
+      "tma_distance_mean": 5.343669833278057,
+      "tma_distance_std": 1.183765627882
+    },
+    "LEBL-24L": {
+      "total_pairs": 82,
+      "radar_twr_violations": 8,
+      "radar_tma_violations": 5,
+      "wake_twr_violations": 0,
+      "wake_tma_violations": 0,
+      "loa_violations": 12,
+      "twr_distance_mean": 4.372886660840562,
+      "twr_distance_std": 1.277215834540483,
+      "tma_distance_mean": 4.3000592517200715,
+      "tma_distance_std": 1.2139208739496312
+    }
+  },
+  "by_zone": {
+    "TWR": {
+      "pairs_analyzed": 104,
+      "radar_violations": 8,
+      "wake_violations": 0,
+      "loa_violations": 12,
+      "violation_pct": 7.6923076923076925
+    },
+    "TMA": {
+      "pairs_analyzed": 82,
+      "radar_violations": 5,
+      "wake_violations": 0,
+      "violation_pct": 4.807692307692308
+    }
+  },
+  "by_violation_type": {
+    "radar_violation_twr": {
+      "count": 8,
+      "percentage": 7.6923076923076925
+    },
+    "radar_violation_tma": {
+      "count": 5,
+      "percentage": 4.807692307692308
+    },
+    "wake_violation_twr": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "wake_violation_tma": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "loa_violation": {
+      "count": 12,
+      "percentage": 11.538461538461538
+    }
+  },
+  "by_wake_category": {
+    "Media": {
+      "count": 102,
+      "mean_distance": 4.582316403920221,
+      "min_distance": 2.5995217229877308,
+      "max_distance": 10.85310124148214,
+      "p95_distance": 7.187801668559276,
+      "std_distance": 1.413987617998765
+    },
+    "Pesada": {
+      "count": 2,
+      "mean_distance": 7.063852800714072,
+      "min_distance": 7.058400615741101,
+      "max_distance": 7.069304985687044,
+      "p95_distance": 7.068759767189746,
+      "std_distance": 0.00771055393334325
+    }
+  },
+  "by_sid": {},
+  "by_aircraft_type": {}
+}

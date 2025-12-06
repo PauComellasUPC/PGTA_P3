@@ -1,16 +1,14 @@
 import numpy as np
 import pandas as pd
 from typing import Tuple
+import constants
 
 RUNWAY_24L_TRACK = 240.0  # degrees
 ROLL_THRESHOLD_DEG = 3.0
 MIN_TURN_ALT_FT = 500.0
 TURN_TRACK_DIFF_THRESHOLD = 5.0  # diferencia de TTA respecto a 240º para considerar que empieza el giro
 
-# DVOR BCN coordinates (AIP reference)
-DVOR_BCN_LAT = 41 + 16/60 + 5.4/3600  # 41°16'05.4"N
-DVOR_BCN_LON = 2 + 2/60 + 0.0/3600    # 002°02'00.0"E
-
+# DVOR BCN coordinates from constants
 # R-234 radial from DVOR BCN (equivalente a la recta costera del AIP)
 RADIAL_LIMIT_DEG = 234.0
 
@@ -43,7 +41,7 @@ def check_radial_compliance(lat: float, lon: float, alt_ft: float) -> Tuple[bool
     - Below 500 ft: must NOT overshoot the R-234 straight line from DVOR BCN.
     - Above 500 ft: no restriction.
     """
-    radial_from_dvor = calculate_bearing(DVOR_BCN_LAT, DVOR_BCN_LON, lat, lon)
+    radial_from_dvor = calculate_bearing(constants.DVOR_BCN_LAT, constants.DVOR_BCN_LON, lat, lon)
 
     if alt_ft < MIN_TURN_ALT_FT:
         # Para RWY 24L, estar “más allá” de la R-234 significa tener un radial menor que 234°
@@ -94,7 +92,7 @@ def detect_turn_start_for_flight(group: pd.DataFrame) -> pd.Series:
     cond_track_change = track_diff >= TURN_TRACK_DIFF_THRESHOLD
 
     # Radial desde DVOR para cada punto
-    radiales = calculate_bearing(DVOR_BCN_LAT, DVOR_BCN_LON, g["lat"].to_numpy(), g["lon"].to_numpy())
+    radiales = calculate_bearing(constants.DVOR_BCN_LAT, constants.DVOR_BCN_LON, g["lat"].to_numpy(), g["lon"].to_numpy())
     g["radial_from_dvor"] = radiales
 
     # Condición lado permitido bajo 500 ft
@@ -174,7 +172,7 @@ def add_extra_info_to_turns(df_turns: pd.DataFrame, df_joined: pd.DataFrame) -> 
     # Calcular si atraviesa radial 234 bajo 500 ft
     def cruza_radial_234(group):
         return ((group["Hft"] < MIN_TURN_ALT_FT) &
-                (calculate_bearing(DVOR_BCN_LAT, DVOR_BCN_LON, group["lat"], group["lon"]) < RADIAL_LIMIT_DEG)).any()
+                (calculate_bearing(constants.DVOR_BCN_LAT, constants.DVOR_BCN_LON, group["lat"], group["lon"]) < RADIAL_LIMIT_DEG)).any()
 
     radial_cross = (
         df_joined.groupby("id")

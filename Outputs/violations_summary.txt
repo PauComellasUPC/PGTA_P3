@@ -1,0 +1,49 @@
+================================================================================
+VIOLATION ANALYSIS SUMMARY
+================================================================================
+
+Total flight pairs analyzed: 104
+
+--- SECTION SUMMARY ---
+TWR Section:
+  Pairs analyzed: 104
+  Violations found: 12
+  Percentage (of total pairs): 11.54%
+
+TMA Section:
+  Pairs analyzed: 82
+  Violations found: 5
+  Percentage (of total pairs): 4.81%
+
+--- TWR Distance Statistics ---
+  Pairs with TWR data: 104
+  Mean distance: 4.63 NM
+  P95 distance: 7.19 NM
+  Std deviation: 1.44 NM
+  Min distance: 2.60 NM
+
+--- TMA Zone Statistics ---
+  Pairs with TMA data: 82
+  Mean distance: 4.54 NM
+  P95 distance: 7.18 NM
+  Std deviation: 1.28 NM
+  Min distance: 2.64 NM
+
+--- Violations by Type ---
+  radar_twr: 8 (7.7%)
+  radar_tma: 5 (4.8%)
+  wake_twr: 0 (0.0%)
+  wake_tma: 0 (0.0%)
+  loa: 12 (11.5%)
+
+--- Per-Runway Summary ---
+
+  LEBL-06R:
+    Total pairs: 22
+
+  LEBL-24L:
+    Total pairs: 82
+      radar_twr: 8 (9.8%)
+      radar_tma: 5 (6.1%)
+      loa: 12 (14.6%)
+================================================================================

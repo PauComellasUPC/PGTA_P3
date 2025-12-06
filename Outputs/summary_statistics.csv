@@ -1,0 +1,12 @@
+category,subcategory,total_pairs,radar_twr_violations,radar_tma_violations,wake_twr_violations,wake_tma_violations,loa_violations,twr_distance_mean,twr_distance_std,tma_distance_mean,tma_distance_std,pairs_analyzed,radar_violations,wake_violations,violation_pct,count,percentage,mean_distance,min_distance,max_distance,p95_distance,std_distance
+by_runway,LEBL-06R,22.0,0.0,0.0,0.0,0.0,0.0,5.5885123914711174,1.6366022615910476,5.343669833278057,1.183765627882,,,,,,,,,,,
+by_runway,LEBL-24L,82.0,8.0,5.0,0.0,0.0,12.0,4.372886660840562,1.277215834540483,4.3000592517200715,1.2139208739496312,,,,,,,,,,,
+by_zone,TWR,,,,,,12.0,,,,,104.0,8.0,0.0,7.6923076923076925,,,,,,,
+by_zone,TMA,,,,,,,,,,,82.0,5.0,0.0,4.807692307692308,,,,,,,
+by_violation_type,radar_violation_twr,,,,,,,,,,,,,,,8.0,7.6923076923076925,,,,,
+by_violation_type,radar_violation_tma,,,,,,,,,,,,,,,5.0,4.807692307692308,,,,,
+by_violation_type,wake_violation_twr,,,,,,,,,,,,,,,0.0,0.0,,,,,
+by_violation_type,wake_violation_tma,,,,,,,,,,,,,,,0.0,0.0,,,,,
+by_violation_type,loa_violation,,,,,,,,,,,,,,,12.0,11.538461538461538,,,,,
+by_wake_category,Media,,,,,,,,,,,,,,,102.0,,4.582316403920221,2.5995217229877308,10.85310124148214,7.187801668559276,1.413987617998765
+by_wake_category,Pesada,,,,,,,,,,,,,,,2.0,,7.063852800714072,7.058400615741101,7.069304985687044,7.068759767189746,0.00771055393334325

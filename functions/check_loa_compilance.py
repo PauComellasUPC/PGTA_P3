@@ -149,7 +149,8 @@ def _are_same_sid(proc_prec: str, proc_foll: str, runway_prec: str, runway_foll:
 
 
 # ---------- Matriz mínima LoA (imagen adjunta) ----------
-
+# Verified against user provided image:
+# HP/R/LP/NR+/NR-/NO REACTOR vs same/diff SID
 LOA_MIN_NM = {
     "HP": {
         "HP": {"same": 5, "diff": 3},

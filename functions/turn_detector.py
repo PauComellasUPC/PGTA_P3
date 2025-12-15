@@ -14,7 +14,7 @@ TAR_THRESHOLD = 0.5         # degrees/second (fallback)
 HDG_THRESHOLD = 0.5         # degrees/second (fallback)
 RADIAL_TARGET = 234.0       # degrees
 RADIAL_TOLERANCE = 1.0      # degrees
-CONSISTENCY_WINDOW = 3      # seconds
+CONSISTENCY_WINDOW = 1      # seconds (Immediate detection)
 
 def calculate_derivative(series, dt=1.0):
     """Calculate derivative of a series respecting angular wrap-around for degrees."""
@@ -28,9 +28,9 @@ def detect_turn_start(df_flight: pd.DataFrame) -> pd.Series:
     Detect turn start for a single flight.
     
     Logic:
-    1. Prefer RA > RA_THRESHOLD (consistent for CONSISTENCY_WINDOW seconds)
-    2. Fallback: TTA derivative > TAR_THRESHOLD
-    3. Fallback: Heading derivative > HDG_THRESHOLD
+    1. Prefer RA > RA_THRESHOLD (Immediate)
+    2. Fallback: TTA derivative > TAR_THRESHOLD (Immediate)
+    3. Fallback: Heading derivative > HDG_THRESHOLD (Immediate)
     """
     # Sort by time
     df = df_flight.sort_values('time_seconds').reset_index(drop=True)
@@ -118,43 +118,73 @@ def _build_result(row, method):
         'crosses_234': crosses_234
     })
 
-def process_turns(df_interpolated, df_starts=None):
+def process_turns(df_interpolated, df_plan=None, df_starts=None):
     """
     Process all flights in the interpolated dataframe.
-    Filters for RWY 24L departures (using starts info if available).
+    Filters for RWY 24L departures using df_plan info.
+    Applies start-time buffer filter using calculated starts (df_starts) + TURN_START_BUFFER_SEC.
     """
     results = []
     
-    # Get list of 24L departures if starts info is provided
-    start_times = {}
+    # Build map of start times
+    # Priority: Calculated Start (df_starts) -> ATOT (df_plan) -> First timestamp
+    
+    start_time_map = {}
+    
+    # 1. Load ATOTs as fallback
+    if df_plan is not None:
+        base_date = pd.Timestamp('2000-01-01')
+        for _, row in df_plan.iterrows():
+            cs = row.get('Indicativo', row.get('callsign'))
+            atot_val = row.get('ATOT')
+            if pd.isna(atot_val): continue
+            try:
+                if hasattr(atot_val, 'total_seconds'):
+                    dt = base_date + atot_val
+                elif hasattr(atot_val, 'hour'):
+                     dt = base_date.replace(hour=atot_val.hour, minute=atot_val.minute, second=atot_val.second)
+                else:
+                    s = str(atot_val).strip()
+                    s = s.replace(':', '.', 1) if s.count(':') == 3 else s
+                    dt = base_date + pd.to_timedelta(s)
+                start_time_map[cs] = dt
+            except: pass
+
+    # 2. Load Calculated Starts (Preferred)
     if df_starts is not None:
-        # Create map callsign -> time_start_det
-        # Ensure timestamps are datetime
-        if not pd.api.types.is_datetime64_any_dtype(df_starts['time_start_det']):
-             df_starts['time_start_det'] = pd.to_datetime(df_starts['time_start_det'], utc=True)
-             
-        for _, row in df_starts.iterrows():
-            start_times[row['callsign']] = row['time_start_det']
-        
+        if 'time_start_det' in df_starts.columns:
+            # existing starts.csv usually has 'time_start_det'
+            # Ensure datetime
+            if not pd.api.types.is_datetime64_any_dtype(df_starts['time_start_det']):
+                 # Usually assumes UTC or naive matching project convention
+                 df_starts['time_start_det'] = pd.to_datetime(df_starts['time_start_det'], utc=True)
+            
+            for _, row in df_starts.iterrows():
+                cs = row['callsign']
+                start_time_map[cs] = row['time_start_det']
+
     for callsign, group in df_interpolated.groupby('callsign'):
-        # Filter by start time if available
-        if callsign in start_times:
-            start_time = start_times[callsign]
-            # Ensure group timestamp is timezone aware if start_time is
-            if group['timestamp'].dt.tz is None and start_time.tzinfo is not None:
+        # Determine reference start time
+        ref_time = start_time_map.get(callsign)
+        
+        # Apply Buffer
+        if ref_time is not None:
+            # Add buffer
+            start_threshold = ref_time + pd.Timedelta(seconds=constants.TURN_START_BUFFER_SEC)
+            
+            # Align Timezones
+            if group['timestamp'].dt.tz is None and start_threshold.tzinfo is not None:
                 group = group.copy()
                 group['timestamp'] = group['timestamp'].dt.tz_localize('UTC')
-            elif group['timestamp'].dt.tz is not None and start_time.tzinfo is None:
-                start_time = start_time.tz_localize('UTC')
+            elif group['timestamp'].dt.tz is not None and start_threshold.tzinfo is None:
+                start_threshold = start_threshold.tz_localize('UTC')
                 
-            group = group[group['timestamp'] >= start_time]
-            
+            # Filter
+            group = group[group['timestamp'] >= start_threshold]
+        
         if len(group) < CONSISTENCY_WINDOW + 1:
             continue
 
-        # Add time_despegue if available from group start
-        # group['time_despegue'] = group['timestamp'].min() 
-        
         res = detect_turn_start(group)
         if res is not None:
             results.append(res)

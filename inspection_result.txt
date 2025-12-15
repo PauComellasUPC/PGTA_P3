@@ -1,0 +1,21 @@
+
+--- Inspecting Inputs/P3_DEP_LEBL.xlsx ---
+Columns: ['id', 'Indicativo', 'Origen', 'Destino', 'HoraDespegue', 'RutaSACTA', 'TipoAeronave', 'Estela', 'EstelaRECAT', 'ProcDesp', 'ATOT', 'PistaDesp']
+First 2 rows:
+    id Indicativo Origen Destino    HoraDespegue                                                                                                                                                                                                                                            RutaSACTA TipoAeronave Estela EstelaRECAT ProcDesp            ATOT PistaDesp
+0  537     AEE713   LEBL    LGAV 0 days 00:21:19                                                                                                               DCT DR24LB DCT F34BL DCT BL800 DCT BL805 DCT BL811 DCT BL813 DCT 4103N00308E DCT 4102N00315E 012(DIPES) 012(TOSNU) 030(LAPIT) OSPOK **         A20N  Media          M+        - 0 days 00:21:19  LEBL-24L
+1  538     MAC644   LEBL    GMMW 0 days 00:32:46  DCT DR24LB DCT F34BL DCT BL800 DCT 4108N00157E 001(NITBA) 4105N00154E 001(BL804) 015(BL807) 4042N00118E DCT 4038N00113E DCT 4035N00108E 006(LOTOS) 023(TORDU) 020(DIKUT) 013(SOPET) 033(VLC) 027(BEGOX) 022(NARGO) RESTU DCT DOSEK DCT AMR ESAMI **         A320  Media          M+        - 0 days 00:32:46  LEBL-24L
+
+--- Inspecting Inputs/Tabla_misma_SID_06R.xlsx ---
+Columns: ['Misma_SID_G1', 'Misma_SID_G2', 'Misma_SID_G3']
+First 2 rows:
+  Misma_SID_G1 Misma_SID_G2 Misma_SID_G3
+0      OLOXO-R      LARPA-R      AGENA-R
+1      NATPI-R      DUNES-R      DALIN-R
+
+--- Inspecting Inputs/Tabla_misma_SID_24L.xlsx ---
+Columns: ['Misma_SID_G1', 'Misma_SID_G2', 'Misma_SID_G3']
+First 2 rows:
+  Misma_SID_G1 Misma_SID_G2 Misma_SID_G3
+0      OLOXO-C      DUNES-C      DALIN-C
+1      NATPI-C      LARPA-C      AGENA-C

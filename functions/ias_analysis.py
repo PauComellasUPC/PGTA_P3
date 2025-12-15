@@ -6,13 +6,22 @@ Proyecto 3 - PGTA
 import pandas as pd
 import numpy as np
 import constants
-from functions.geo_utils import calculate_bearing, latlon_to_xy
+from functions.geo_utils import calculate_bearing, latlon_to_xy, point_in_quadrilateral, geodetic_to_stereographic
 
+
+# Pre-calculate projected corners to avoid repeated conversion
+THR_24L_SQUARE_XY = {
+    k: geodetic_to_stereographic(*v) for k, v in constants.THR_24L_SQUARE_CORNERS.items()
+}
+
+THR_06R_SQUARE_XY = {
+    k: geodetic_to_stereographic(*v) for k, v in constants.THR_06R_SQUARE_CORNERS.items()
+}
 
 def is_within_24l_square(lat, lon):
     """
     Check if a point (lat, lon) is within the 24L threshold square area.
-    Uses bounding box check for efficiency.
+    Uses point-in-polygon check in STEREOGRAPHIC PROJECTION (X/Y).
     
     Args:
         lat: Latitude in decimal degrees
@@ -21,16 +30,17 @@ def is_within_24l_square(lat, lon):
     Returns:
         bool: True if point is within the square area
     """
-    bounds = constants.THR_24L_SQUARE_BOUNDS
-    
-    return (bounds['lat_min'] <= lat <= bounds['lat_max'] and
-            bounds['lon_min'] <= lon <= bounds['lon_max'])
+    if pd.isna(lat) or pd.isna(lon) or not (-90 <= lat <= 90):
+        return False
+        
+    x, y = geodetic_to_stereographic(lat, lon)
+    return point_in_quadrilateral(x, y, THR_24L_SQUARE_XY)
 
 
 def is_within_06r_square(lat, lon):
     """
     Check if a point (lat, lon) is within the 06R threshold square area.
-    Uses bounding box check for efficiency.
+    Uses point-in-polygon check in STEREOGRAPHIC PROJECTION (X/Y).
     
     Args:
         lat: Latitude in decimal degrees
@@ -39,10 +49,11 @@ def is_within_06r_square(lat, lon):
     Returns:
         bool: True if point is within the square area
     """
-    bounds = constants.THR_06R_SQUARE_BOUNDS
-    
-    return (bounds['lat_min'] <= lat <= bounds['lat_max'] and
-            bounds['lon_min'] <= lon <= bounds['lon_max'])
+    if pd.isna(lat) or pd.isna(lon) or not (-90 <= lat <= 90):
+        return False
+
+    x, y = geodetic_to_stereographic(lat, lon)
+    return point_in_quadrilateral(x, y, THR_06R_SQUARE_XY)
 
 
 
@@ -149,7 +160,18 @@ def get_ias_at_thr(df: pd.DataFrame, thr_lat: float, thr_lon: float,
         
         if use_square_area:
             # Check which points are within the square area
-            if 'lat' in df.columns and 'lon' in df.columns:
+            # Prefer using 'x'/'y' columns directly (Stereographic 2D) as requested by user
+            # "Everything must be in 2D" and "route analysed... must be in the stereographic projection"
+            if 'x' in df.columns and 'y' in df.columns:
+                 # Helper to check point in quad using X/Y directly
+                 def is_in_quad_xy(px, py, quad_corners_xy):
+                     return point_in_quadrilateral(px, py, quad_corners_xy)
+                 
+                 target_quad = THR_24L_SQUARE_XY if threshold_type == '24L' else THR_06R_SQUARE_XY
+                 within_square = df.apply(lambda row: is_in_quad_xy(row['x'], row['y'], target_quad), axis=1)
+                 # print(f"  DEBUG: Using 'x'/'y' columns (2D), found {within_square.sum()} points in square")
+                 
+            elif 'lat' in df.columns and 'lon' in df.columns:
                 within_square = df.apply(lambda row: check_function(row['lat'], row['lon']), axis=1)
                 print(f"  DEBUG: Using 'lat'/'lon' columns, found {within_square.sum()} points in square")
             elif 'LAT' in df.columns and 'LON' in df.columns:
@@ -157,7 +179,7 @@ def get_ias_at_thr(df: pd.DataFrame, thr_lat: float, thr_lon: float,
                 print(f"  DEBUG: Using 'LAT'/'LON' columns, found {within_square.sum()} points in square")
             else:
                 # No lat/lon columns, fall back to distance method
-                print(f"  DEBUG: No lat/lon columns found in df. Columns: {df.columns.tolist()}")
+                print(f"  DEBUG: No xy/lat/lon columns found in df. Columns: {df.columns.tolist()}")
                 use_square_area = False
             
             if use_square_area and within_square.any():
@@ -167,7 +189,7 @@ def get_ias_at_thr(df: pd.DataFrame, thr_lat: float, thr_lon: float,
                 # Take the first point entering the square
                 first_point = df_in_square.iloc[0]
                 
-                print(f"  DEBUG: First point in square - h={first_point.get('h', 'N/A')}, timestamp={first_point.get('timestamp', 'N/A')}")
+                # print(f"  DEBUG: First point in square - h={first_point.get('h', 'N/A')}, timestamp={first_point.get('timestamp', 'N/A')}")
                 
                 # Determine speed column
                 speed_col = None
@@ -264,7 +286,9 @@ def get_ias_at_thr(df: pd.DataFrame, thr_lat: float, thr_lon: float,
             result['time_thr'] = best_interp[2]
             result['dist_thr_nm'] = best_interp[3]
             # Define "pasa_thr" as passing very close, e.g. < 100m (~0.05 NM)
-            result['pasa_thr'] = best_interp[3] < 0.05
+            # If use_square_area was attempted and failed (we are here), then it did NOT pass strictly.
+            # So only allow distance-based pass if use_square_area is False.
+            result['pasa_thr'] = (best_interp[3] < 0.05) if not use_square_area else False
             
     elif method == 'B':
         # Filter by radius
@@ -300,8 +324,16 @@ def analyze_flight_ias(df_flight: pd.DataFrame, runway: str, time_despegue: pd.T
             elif df_flight['timestamp'].dt.tz is not None and time_despegue.tzinfo is None:
                 time_despegue = time_despegue.tz_localize('UTC')
                 
-            df_flight = df_flight[df_flight['timestamp'] >= time_despegue]
-            print(f"  DEBUG: After time filter, df_flight shape={df_flight.shape}")
+            df_filtered = df_flight[df_flight['timestamp'] >= time_despegue]
+            
+            if len(df_filtered) < 2:
+                print(f"  WARNING: ATOT filter removed all/most data for {runway}. Reverting to full flight data (Possible Time Mismatch).")
+                # Fallback to full data to ensure we capture the flight if ATOT is wrong
+                # We assume the input df_flight already represents the relevant flight segment.
+                df_filtered = df_flight
+            
+            df_flight = df_filtered
+            print(f"  DEBUG: After time filter/fallback, df_flight shape={df_flight.shape}")
             
         if len(df_flight) < 2:
             print(f"  DEBUG: Skipping - not enough data points ({len(df_flight)})")

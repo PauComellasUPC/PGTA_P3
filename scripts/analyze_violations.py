@@ -42,6 +42,12 @@ def main():
     print("\n[1/5] Loading and filtering data (RWY 24L and 06R only)...")
     
     df_radar, df_plan = load_and_filter_data(radar_path, plan_path, verbose=True)
+
+    # === ENFORCE STEREOGRAPHIC PROJECTION ===
+    print("\n  Enforcing Stereographic Projection (2D Distance)...")
+    from functions.geo_utils import add_xy_to_dataframe
+    df_radar = add_xy_to_dataframe(df_radar, lat_col='LAT', lon_col='LON', x_col='X', y_col='Y')
+    print("  -> X/Y coordinates recalculated from LAT/LON.")
     
     print(f"\n  Computing distances between consecutive pairs...")
     print("  Note: Distances are computed ONLY for consecutive departures based on ID.")
@@ -58,7 +64,8 @@ def main():
         excel_path=plan_path,
         threshold_twr_nm=0.5,
         only_same_runway=False,
-        only_same_sid=False
+        only_same_sid=False,
+        flight_plan_df=df_plan
     )
     
     if len(df_distances) == 0:

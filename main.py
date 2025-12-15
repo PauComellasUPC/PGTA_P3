@@ -4,8 +4,6 @@ import time
 import webbrowser
 import shutil
 
-# Import scripts
-# Ensure we can import from scripts directory
 sys.path.append(os.path.dirname(__file__))
 
 from scripts import generate_starts
@@ -17,9 +15,7 @@ from scripts import create_advanced_interactive_map
 from scripts import generate_reports
 
 def generate_html_dashboard():
-    """Generate a simple HTML dashboard linking to all outputs."""
     
-    # Copy logo to root
     try:
         shutil.copy2('Inputs/eetac-positiu-p3005.png', 'eetac-positiu-p3005.png')
     except Exception:
@@ -99,6 +95,8 @@ def generate_html_dashboard():
                 <div class="card">
                     <h3>IAS Analysis</h3>
                     <p>Analysis of Indicated Air Speed and Altitude at specific points (850ft, 1500ft, THR).</p>
+                    <a href="Outputs/dashboard/ias_statistics.html" class="btn" target="_blank">View HTML</a>
+                    <br><br>
                     <a href="Outputs/ias_analysis.csv" class="btn btn-secondary">CSV</a>
                     <a href="Outputs/ias_analysis.xlsx" class="btn btn-secondary">Excel</a>
                 </div>

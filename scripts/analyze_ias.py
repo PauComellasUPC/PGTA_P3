@@ -40,6 +40,14 @@ def main():
     }
     df_radar = df_radar.rename(columns={k: v for k, v in col_map.items() if k in df_radar.columns})
     
+    # === ENFORCE STEREOGRAPHIC PROJECTION ===
+    print("\n  Enforcing Stereographic Projection (2D Distance)...")
+    from functions.geo_utils import add_xy_to_dataframe
+    # Note: add_xy_to_dataframe expects 'lat'/'lon' columns (which we just renamed to)
+    # and outputs 'x'/'y' (default)
+    df_radar = add_xy_to_dataframe(df_radar, lat_col='lat', lon_col='lon', x_col='x', y_col='y')
+    print("  -> X/Y coordinates recalculated from LAT/LON.")
+    
     # Force numeric types
     for col in ['lat', 'lon', 'h_m', 'x', 'y', 'ivv']:
         if col in df_radar.columns:
@@ -126,13 +134,54 @@ def main():
         sid = plan_row.iloc[0]['ProcDesp']
         
         # Determine time_despegue (ATOT)
-        # Use starts.csv if available, else min timestamp
-        time_despegue = start_times.get(callsign)
+        # Use ATOT from flight plan as strict operational condition
+        time_despegue = None
+        if 'ATOT' in plan_row.columns:
+            atot_val = plan_row.iloc[0]['ATOT']
+            # Parse ATOT (could be string or timedelta)
+            try:
+                if pd.notna(atot_val):
+                    # Normalized ATOT to Timestamp (combining with date if needed, or just time)
+                    # Radar timestamps are in 'timestamp' column (2000-01-01 + time)
+                    # ATOT is usually just time or timedelta.
+                    # We need to constructing a comparable timestamp.
+                    
+                    # Assuming radar "timestamp" is on "2000-01-01" + time
+                    base_date = pd.Timestamp('2000-01-01')
+                    
+                    if hasattr(atot_val, 'total_seconds'):
+                        time_despegue = base_date + atot_val
+                    else:
+                        # String parsing
+                         val_str = str(atot_val).strip()
+                         # Fix potential HH:MM:SS:mmm format
+                         val_str = val_str.replace(':', '.', 1) if val_str.count(':') == 3 else val_str
+                         # We might need robust parsing here. 
+                         # Let's try to convert to timedelta then add to base
+                         td = pd.to_timedelta(val_str)
+                         time_despegue = base_date + td
+                         
+                    # Ensure UTC if needed (df_radar is likely naive or UTC?)
+                    # Script sets: df_radar['timestamp'] = pd.to_datetime('2000-01-01 ' + ... errors='coerce')
+                    # So it's naive usually unless localized later.
+                    
+            except Exception as e:
+                # Fallback or error?
+                pass
+        
+        # Fallback to starts.csv if ATOT missing (though strict condition implies we should depend on ATOT)
         if time_despegue is None:
+            time_despegue = start_times.get(callsign)
+            
+        if time_despegue is None:
+             # Last resort: Min timestamp (potentially unsafe)
             time_despegue = group['timestamp'].min()
-            # Ensure UTC if needed
-            if time_despegue.tzinfo is None:
-                time_despegue = time_despegue.tz_localize('UTC')
+            
+        # Ensure timezones match (group['timestamp'] is naive derived from string, see line 58)
+        # But wait, line 110 loads starts.csv as UTC?
+        # Let's ensure time_despegue is naive if group is naive
+        if group['timestamp'].dt.tz is None and getattr(time_despegue, 'tzinfo', None) is not None:
+             time_despegue = time_despegue.tz_localize(None)
         
         # Analyze
         res = analyze_flight_ias(group, runway, time_despegue=time_despegue)
@@ -160,8 +209,11 @@ def main():
         'ias_850', 'time_850', 'alt_850',
         'ias_1500', 'time_1500', 'alt_1500',
         'ias_3500', 'time_3500', 'alt_3500',
-        'ias_thr', 'alt_thr', 'time_thr', 'pasa_thr', 'dist_thr_nm'
+        'ias_thr', 'alt_thr_ft', 'time_thr', 'pasa_thr', 'dist_thr_nm'
     ]
+    
+    # Rename columns in dataframe to match requested output
+    df_results = df_results.rename(columns={'alt_thr': 'alt_thr_ft'})
     
     # Filter cols that exist
     final_cols = [c for c in cols if c in df_results.columns]

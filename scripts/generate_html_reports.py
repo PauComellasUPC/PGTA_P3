@@ -466,6 +466,84 @@ def generate_top_noise_flights_html():
     print(f"✓ Generated: {output_path}")
 
 
+def generate_ias_statistics_html():
+    """Generate interactive HTML for IAS statistics"""
+    print("Generating IAS statistics HTML...")
+    
+    csv_path = 'Outputs/ias_analysis.csv'
+    if not os.path.exists(csv_path):
+        print(f"⚠ {csv_path} not found")
+        return
+        
+    df = pd.read_csv(csv_path)
+    
+    # Calculate Stats
+    total_flights = len(df)
+    
+    # Threshold Stats
+    passed_thr = df['pasa_thr'].sum() if 'pasa_thr' in df.columns else 0
+    missed_thr = total_flights - passed_thr
+    
+    avg_alt_thr = df['alt_thr'].mean() if 'alt_thr' in df.columns else 0
+    std_alt_thr = df['alt_thr'].std() if 'alt_thr' in df.columns else 0
+    
+    # IAS Stats at Altitudes
+    stats_data = []
+    for alt in [850, 1500, 3500]:
+        col = f'ias_{alt}'
+        if col in df.columns:
+            mean_val = df[col].mean()
+            std_val = df[col].std()
+            min_val = df[col].min()
+            max_val = df[col].max()
+            count = df[col].count()
+            stats_data.append({
+                'alt': alt,
+                'mean': mean_val, 'std': std_val, 
+                'min': min_val, 'max': max_val, 'count': count
+            })
+            
+    # Start HTML
+    html = create_html_header("IAS Statistics - LEBL", "#30cfd0", "#330867")
+    html += '<div class="container"><div class="header">'
+    html += '<img src="eetac-positiu-p3005.png" alt="EETAC Logo" class="logo">'
+    html += '<h1>IAS Statistics</h1>'
+    html += '<p>LEBL Departure Analysis - Speed & Threshold Performance</p></div><div class="content">'
+    
+    # 1. Threshold Crossing Stats
+    html += '<div class="section"><h2>Threshold Crossing Performance</h2>'
+    html += '<div class="metrics">'
+    html += f'<div class="metric-card"><h3>Missed Threshold</h3><div class="value">{missed_thr}</div><div class="subvalue">Flights ({missed_thr/total_flights*100:.1f}%)</div></div>'
+    html += f'<div class="metric-card"><h3>Avg Crossing Altitude</h3><div class="value">{avg_alt_thr:.1f} ft</div><div class="subvalue">Std Dev: {std_alt_thr:.1f} ft</div></div>'
+    html += f'<div class="metric-card"><h3>Total Flights</h3><div class="value">{total_flights}</div><div class="subvalue">Analyzed</div></div>'
+    html += '</div></div>'
+    
+    # 2. IAS Statistics Table
+    html += '<div class="section"><h2>IAS at Altitudes (Knots)</h2><table><thead><tr>'
+    html += '<th>Altitude</th><th>Count</th><th>Mean IAS</th><th>Std Dev</th><th>Min IAS</th><th>Max IAS</th>'
+    html += '</tr></thead><tbody>'
+    
+    for row in stats_data:
+        html += f'<tr><td><strong>{row["alt"]} ft</strong></td><td>{row["count"]}</td>'
+        html += f'<td>{row["mean"]:.1f} kts</td><td>{row["std"]:.1f}</td>'
+        html += f'<td>{row["min"]:.1f}</td><td>{row["max"]:.1f}</td></tr>'
+        
+    html += '</tbody></table></div>'
+    
+    # 3. Detailed Records (Optional, maybe limits to top outliers?)
+    # For now, just the stats as requested.
+    
+    html += '</div></div></body></html>'
+    
+    # Save
+    output_path = 'Outputs/dashboard/ias_statistics.html'
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, 'w', encoding='utf-8') as f:
+        f.write(html)
+    
+    print(f"✓ Generated: {output_path}")
+
+
 def main():
     """Generate all HTML reports"""
     print("\n" + "="*80)
@@ -481,6 +559,7 @@ def main():
         generate_violation_facts_html()
         generate_violations_summary_html()
         generate_top_noise_flights_html()
+        generate_ias_statistics_html()
         
         print("\n" + "="*80)
         print("HTML REPORTS COMPLETE")
@@ -491,6 +570,7 @@ def main():
         print("  - Outputs/dashboard/violation_facts.html")
         print("  - Outputs/dashboard/violations_summary.html")
         print("  - Outputs/dashboard/top_50_noise_flights.html")
+        print("  - Outputs/dashboard/ias_statistics.html")
         
     except Exception as e:
         print(f"\n❌ Error generating reports: {e}")

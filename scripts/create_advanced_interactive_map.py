@@ -106,6 +106,28 @@ def create_advanced_interactive_map(
             dashArray='5, 5',
             popup='1 NM radius from monitor'
         ).add_to(reference_group)
+        
+    # RWY 06R Threshold Square (Visual Representation)
+    # Using THR_06R_SQUARE_CORNERS from constants
+    sq = constants.THR_06R_SQUARE_CORNERS
+    # Folium expects list of [lat, lon]
+    # Order: top_left, top_right, bottom_right, bottom_left
+    square_points = [
+        sq['top_left'],
+        sq['top_right'],
+        sq['bottom_right'],
+        sq['bottom_left'],
+        sq['top_left'] # Close loop
+    ]
+    
+    folium.PolyLine(
+        locations=square_points,
+        color='orange',
+        weight=2,
+        opacity=0.8,
+        popup='<b>RWY 06R Threshold Area</b><br>Used for crossing detection',
+        tooltip='RWY 06R THR Area'
+    ).add_to(reference_group)
     
     # DVOR/DME BCN R-234 Radial Line
     # Point 1 (DVOR BCN): 41°18'25.6"N 002°06'28.1"E

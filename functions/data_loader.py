@@ -9,8 +9,94 @@ import os
 from typing import Tuple, Optional, List
 import constants
 
+import re
+
 # Allowed runways for analysis
 ALLOWED_RUNWAYS = ['LEBL-24L', 'LEBL-06R']
+
+
+def _clean_waypoint_name(sid_value):
+    """Extracts base name from SID (e.g., 'OLOXO' from 'OLOXO-C')."""
+    return sid_value.split('-')[0] if isinstance(sid_value, str) else str(sid_value)
+
+def _get_potential_waypoints(route_str):
+    """Extracts potential 3-5 letter uppercase strings from route string."""
+    if not isinstance(route_str, str):
+        return []
+    
+    # 1. Matches (WAYPT) -> DIPES
+    in_parens = re.findall(r'\(([A-Z]+)\)', route_str)
+    
+    # 2. Matches standalone words (approximate)
+    tokens = route_str.replace('DCT', ' ').split()
+    cleaned = []
+    for t in tokens:
+        # standard clean
+        t = re.sub(r'[^A-Z]', '', t)
+        if len(t) >= 3:
+            cleaned.append(t)
+            
+    return set(in_parens + cleaned)
+
+def _assign_missing_sids(df_plan: pd.DataFrame, verbose: bool = False) -> pd.DataFrame:
+    """
+    Fills missing 'ProcDesp' values by matching route waypoints to SID lookup tables.
+    """
+    # Load lookup tables
+    try:
+        sid_24l = pd.read_excel("Inputs/Tabla_misma_SID_24L.xlsx")
+        sid_06r = pd.read_excel("Inputs/Tabla_misma_SID_06R.xlsx")
+    except Exception as e:
+        if verbose:
+            print(f"  ! Warning: Could not load SID tables: {e}")
+        return df_plan
+
+    # Build lookup maps: Waypoint -> Full SID Name
+    sids_24 = set()
+    for col in sid_24l.columns:
+        sids_24.update(sid_24l[col].dropna().tolist())
+    
+    sids_06 = set()
+    for col in sid_06r.columns:
+        sids_06.update(sid_06r[col].dropna().tolist())
+    
+    wp_map_24 = {_clean_waypoint_name(s): s for s in sids_24}
+    wp_map_06 = {_clean_waypoint_name(s): s for s in sids_06}
+    
+    # Identify rows with missing SID
+    mask_missing = (df_plan['ProcDesp'] == '-') | (df_plan['ProcDesp'].isna()) | (df_plan['ProcDesp'].astype(str).str.strip() == '')
+    
+    if verbose:
+        print(f"  Found {mask_missing.sum()} flights with missing SID info. Attempting to recover...")
+    
+    fixed_count = 0
+    
+    for idx, row in df_plan[mask_missing].iterrows():
+        rwy = row['PistaDesp']
+        route = row['RutaSACTA']
+        
+        lookup = wp_map_24 if rwy == 'LEBL-24L' else (wp_map_06 if rwy == 'LEBL-06R' else None)
+        
+        if lookup is None:
+            continue
+            
+        possible_wps = _get_potential_waypoints(route)
+        
+        found_sid = None
+        for wp in possible_wps:
+            if wp in lookup:
+                found_sid = lookup[wp]
+                break
+        
+        if found_sid:
+            df_plan.at[idx, 'ProcDesp'] = found_sid
+            fixed_count += 1
+            
+    if verbose:
+        print(f"  -> Recovered SIDs for {fixed_count} flights.")
+        
+    return df_plan
+
 
 
 def load_and_filter_data(
@@ -41,6 +127,9 @@ def load_and_filter_data(
     
     if verbose:
         print(f"  Loaded {len(df_plan)} flight plans")
+    
+    # === ASSIGN MISSING SIDS ===
+    df_plan = _assign_missing_sids(df_plan, verbose=verbose)
     
     # Normalize callsigns
     df_plan['callsign_norm'] = df_plan['Indicativo'].astype(str).str.strip().str.upper()

@@ -55,6 +55,7 @@ def compute_distance(
     threshold_twr_nm: float = 0.5,
     only_same_runway: bool = False,
     only_same_sid: bool = False,
+    flight_plan_df: pd.DataFrame = None,
 ) -> pd.DataFrame:
     """
     Calcula las distancias radar entre parejas de vuelos consecutivos,
@@ -74,9 +75,16 @@ def compute_distance(
     else:
         time_col_numeric = time_col
 
-    # 1) Leer Excel de programa de salidas
-    print(f"  -> Leyendo orden de despegues desde {excel_path}...")
-    df_order = pd.read_excel(excel_path, sheet_name="Hoja1")
+    # 1) Leer Excel de programa de salidas (o usar DF proporcionado)
+    if flight_plan_df is not None:
+        print("  -> Usando DataFrame de plan de vuelo proporcionado (con SIDs corregidos)...")
+        df_order = flight_plan_df.copy()
+        # Ensure compatibility with original logic (renaming cols if needed)
+        # data_loader uses 'callsign_norm' as the key, but original uses 'Indicativo'
+        # data_loader adds 'Indicativo' = 'callsign_norm' at the end, so it should be fine.
+    else:
+        print(f"  -> Leyendo orden de despegues desde {excel_path}...")
+        df_order = pd.read_excel(excel_path, sheet_name="Hoja1")
 
     # Normalización y diccionarios de mapeo
     def norm(s):
@@ -93,9 +101,37 @@ def compute_distance(
         df_order['Indicativo_norm'],
         df_order['Estela'].astype(str).str.strip().str.capitalize()
     ))
+    
+    # Mapeo de ATOT (Actual Time of Take-off)
+    # Asumimos que la columna se llama 'ATOT' en el Excel
+    callsign_to_atot = {}
+    if 'ATOT' in df_order.columns:
+        # Convertir a segundos para comparación eficiente
+        def parse_atot(val):
+            try:
+                if pd.isna(val): return None
+                # Si es timedelta (lo habitual al leer excel con horas)
+                if hasattr(val, 'total_seconds'):
+                    return val.total_seconds()
+                # Si es string
+                return time_str_to_seconds(str(val).strip())
+            except:
+                return None
+                
+        # Crear series temporal para aplicar la funcion
+        temp_atot = df_order['ATOT'].apply(parse_atot)
+        callsign_to_atot = dict(zip(df_order['Indicativo_norm'], temp_atot))
 
     # 2) Filtrar radar a callsigns válidos
     df_xy = df_xy.copy()
+    
+    # --- Technical Data Condition: Airborne Status ---
+    # "Data Item 1090 is checked... filtering out detections without altitude data."
+    # Filter rows where altitude is missing
+    if 'H(ft)' in df_xy.columns:
+        # Mantener solo datos con altitud válida
+        df_xy = df_xy.dropna(subset=['H(ft)'])
+    
     df_xy[callsign_col] = norm(df_xy[callsign_col])
     valid_callsigns = set(df_order['Indicativo_norm'])
     df_filtered = df_xy[df_xy[callsign_col].isin(valid_callsigns)].copy()
@@ -109,6 +145,9 @@ def compute_distance(
     df_filtered['wake_cat'] = df_filtered[callsign_col].map(callsign_to_wake).fillna('Desconocida')
     df_filtered['ac_type'] = df_filtered[callsign_col].map(callsign_to_type)
     df_filtered['dep_proc'] = df_filtered[callsign_col].map(callsign_to_proc)
+    
+    # Añadir ATOT al dataframe principal para acceso rápido
+    df_filtered['atot_seconds'] = df_filtered[callsign_col].map(callsign_to_atot)
 
     # 3) Definir parejas consecutivas según id
     sorted_ids = sorted(df_filtered['id'].dropna().unique())
@@ -130,6 +169,19 @@ def compute_distance(
 
         df_prec = df_filtered[df_filtered['id'] == id_prec].copy()
         df_foll = df_filtered[df_filtered['id'] == id_foll].copy()
+
+        # --- Timing Verification: ATOT Filter ---
+        # "The calculation process uses the Actual Time of Take-off (ATOT)... From this time onward..."
+        # Filtrar datos anteriores al ATOT para cada aeronave
+        if not df_prec.empty:
+            atot_prec = df_prec['atot_seconds'].iloc[0]
+            if pd.notna(atot_prec):
+                df_prec = df_prec[df_prec[time_col_numeric] >= atot_prec]
+        
+        if not df_foll.empty:
+            atot_foll = df_foll['atot_seconds'].iloc[0]
+            if pd.notna(atot_foll):
+                df_foll = df_foll[df_foll[time_col_numeric] >= atot_foll]
 
         if df_prec.empty or df_foll.empty:
             pairs_skipped_no_overlap += 1

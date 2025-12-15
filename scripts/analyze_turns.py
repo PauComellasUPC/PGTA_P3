@@ -100,7 +100,19 @@ def main():
     
     # === STEP 3: DETECT TURNS ===
     print("\n[3/4] Detecting turn start events...")
-    df_turns = process_turns(df_interp)
+    
+    # Load calculated starts
+    starts_path = "Outputs/starts.csv"
+    df_starts = None
+    if os.path.exists(starts_path):
+        try:
+            df_starts = pd.read_csv(starts_path)
+            print(f"  Loaded calculated starts: {len(df_starts)} records")
+        except Exception as e:
+            print(f"  Warning: Could not load {starts_path}: {e}")
+            
+    # process_turns now uses df_starts to apply the buffer from the calculated start
+    df_turns = process_turns(df_interp, df_plan=df_plan, df_starts=df_starts)
     
     if len(df_turns) == 0:
         print("  No turns detected.")

@@ -475,7 +475,7 @@ def _add_legend(m):
     m.get_root().html.add_child(folium.Element(legend_html))
 
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     """Main function to generate the advanced interactive map."""
     print("="*80)
     print("ADVANCED INTERACTIVE MAP GENERATION")
@@ -485,7 +485,7 @@ def main():
     print("\nLoading data...")
     from functions.data_loader import load_and_filter_data
     
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     turns_path = "Outputs/turns_analysis.csv"
     noise_path = "Outputs/noise_monitor_analysis.csv"

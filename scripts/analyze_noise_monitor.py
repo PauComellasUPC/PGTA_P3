@@ -16,13 +16,13 @@ from functions.interpolate_radar import interpolate_to_1s
 from functions.noise_monitor import analyze_all_trajectories, plot_trajectory_with_sonometre
 from functions.geo_utils import latlon_to_xy
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     print("="*80)
     print("NOISE MONITOR DISTANCE ANALYSIS")
     print("="*80)
     
     # === CONFIGURATION ===
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     output_csv = "Outputs/noise_monitor_analysis.csv"
     plots_dir = "Outputs/noise_plots"

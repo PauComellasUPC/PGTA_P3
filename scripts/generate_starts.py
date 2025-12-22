@@ -2,11 +2,11 @@ import pandas as pd
 import os
 from functions.flight_start_detector import detect_flight_starts
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     print("Starting generation of starts.csv...")
     
     # Paths
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     output_path = "Outputs/starts.csv"
     

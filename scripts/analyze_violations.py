@@ -23,14 +23,14 @@ from functions.violation_summary import summarize_violations, export_summary_to_
 from functions.data_loader import load_and_filter_data
 
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     print("="*80)
     print("SEPARATION VIOLATION ANALYSIS")
     print("="*80)
     print("Note: Analysis limited to RWY 24L and RWY 06R departures only")
     
     # === CONFIGURATION ===
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     starts_path = "Outputs/starts.csv"
     aircraft_class_path = "Inputs/Tabla_Clasificacion_aeronaves.xlsx"

@@ -15,13 +15,13 @@ import numpy as np
 from functions.interpolate_radar import interpolate_to_1s
 from functions.turn_detector import process_turns
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     print("="*80)
     print("TURN START ANALYSIS (RWY 24L ONLY)")
     print("="*80)
     
     # === CONFIGURATION ===
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     output_csv = "Outputs/turns_analysis.csv"
     

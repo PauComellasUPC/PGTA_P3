@@ -1,12 +1,14 @@
 category,subcategory,total_pairs,radar_twr_violations,radar_tma_violations,wake_twr_violations,wake_tma_violations,loa_violations,twr_distance_mean,twr_distance_std,tma_distance_mean,tma_distance_std,pairs_analyzed,radar_violations,wake_violations,violation_pct,count,percentage,mean_distance,min_distance,max_distance,p95_distance,std_distance
+by_runway,LEBL-24L,380.0,8.0,3.0,0.0,0.0,69.0,4.993286764510349,1.4867156922731883,4.99156387312566,1.437305644586773,,,,,,,,,,,
 by_runway,LEBL-06R,21.0,0.0,0.0,0.0,0.0,0.0,5.75167407767387,1.1171555318806465,5.777374700692154,1.1686586786347457,,,,,,,,,,,
-by_runway,LEBL-24L,80.0,2.0,1.0,0.0,0.0,15.0,4.729579390007591,1.1117470565730077,4.755044422919229,1.1556549543219736,,,,,,,,,,,
-by_zone,TWR,,,,,,15.0,,,,,101.0,2.0,0.0,1.9801980198019802,,,,,,,
-by_zone,TMA,,,,,,,,,,,87.0,1.0,0.0,0.9900990099009901,,,,,,,
-by_violation_type,radar_violation_twr,,,,,,,,,,,,,,,2.0,1.9801980198019802,,,,,
-by_violation_type,radar_violation_tma,,,,,,,,,,,,,,,1.0,0.9900990099009901,,,,,
+by_zone,TWR,,,,,,69.0,,,,,401.0,8.0,0.0,1.99501246882793,,,,,,,
+by_zone,TMA,,,,,,,,,,,349.0,3.0,0.0,0.7481296758104738,,,,,,,
+by_violation_type,radar_violation_twr,,,,,,,,,,,,,,,8.0,1.99501246882793,,,,,
+by_violation_type,radar_violation_tma,,,,,,,,,,,,,,,3.0,0.7481296758104738,,,,,
 by_violation_type,wake_violation_twr,,,,,,,,,,,,,,,0.0,0.0,,,,,
 by_violation_type,wake_violation_tma,,,,,,,,,,,,,,,0.0,0.0,,,,,
-by_violation_type,loa_violation,,,,,,,,,,,,,,,15.0,14.85148514851485,,,,,
-by_wake_category,Media,,,,,,,,,,,,,,,99.0,,4.893617949500027,2.8213432199504087,8.351687033236285,7.11502716352284,1.1431573730756448
-by_wake_category,Pesada,,,,,,,,,,,,,,,2.0,,7.341664915628005,7.055046810680803,7.628283020575206,7.599621210080486,0.40533921123800737
+by_violation_type,loa_violation,,,,,,,,,,,,,,,69.0,17.206982543640898,,,,,
+by_wake_category,Media,,,,,,,,,,,,,,,372.0,,4.853655447032482,2.8213432199504087,10.25674447261167,7.4093106038580085,1.3298073411602929
+by_wake_category,Pesada,,,,,,,,,,,,,,,27.0,,7.386700939489872,5.7094389530457645,9.724363577481252,9.449396400007581,1.1802282020589516
+by_wake_category,Ligera,,,,,,,,,,,,,,,1.0,,3.853357062313704,3.853357062313704,3.853357062313704,3.853357062313704,
+by_wake_category,Super Pesada,,,,,,,,,,,,,,,1.0,,9.38001742046033,9.38001742046033,9.38001742046033,9.38001742046033,

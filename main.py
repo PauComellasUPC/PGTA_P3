@@ -3,6 +3,8 @@ import os
 import time
 import webbrowser
 import shutil
+import pandas as pd
+from functions.geo_utils import add_xy_to_dataframe
 
 sys.path.append(os.path.dirname(__file__))
 
@@ -181,33 +183,124 @@ def main():
     print("PGTA PROJECT 3 - MAIN ANALYSIS PIPELINE")
     print("="*80)
     
+    # === TIME INTERVAL SELECTION ===
+    print("\n>>> TIME INTERVAL SELECTION")
+    try:
+        start_hour_input = input("Enter start hour (0-24) [default: 4]: ").strip()
+        start_hour = int(start_hour_input) if start_hour_input else 4
+        
+        end_hour_input = input("Enter end hour (0-24) [default: 8]: ").strip()
+        end_hour = int(end_hour_input) if end_hour_input else 8
+        
+        if start_hour < 0 or start_hour > 24 or end_hour < 0 or end_hour > 24:
+            raise ValueError("Hours must be between 0 and 24")
+            
+        print(f"Selected interval: {start_hour:02d}h - {end_hour:02d}h")
+        
+    except ValueError as e:
+        print(f"Invalid input: {e}. Using default interval 04h-08h.")
+        start_hour = 4
+        end_hour = 8
+
+    # Define file mapping (start_h, end_h) -> filename
+    # Assuming standard partitioning
+    file_intervals = [
+        (0, 4, "P3_00h_04h.csv"),
+        (4, 8, "P3_04h_08h.csv"),
+        (8, 12, "P3_08h_12h.csv"),
+        (12, 16, "P3_12h_16h.csv"),
+        (16, 20, "P3_16h_20h.csv"),
+        (20, 24, "P3_20h_00h.csv")
+    ]
+    
+    selected_files = []
+    for f_start, f_end, fname in file_intervals:
+        # Check overlap: max(start1, start2) < min(end1, end2)
+        if max(start_hour, f_start) < min(end_hour, f_end):
+            selected_files.append(fname)
+            
+    if not selected_files:
+        print(f"Error: No data files found for interval {start_hour}-{end_hour}. Exiting.")
+        return
+
+    print(f"Required files: {selected_files}")
+    
+    # Process and merge files
+    dfs = []
+    print("Loading and merging data...")
+    for fname in selected_files:
+        fpath = os.path.join("Inputs", fname)
+        if os.path.exists(fpath):
+            print(f"  - Reading {fname}...")
+            # Use chunks or low_memory=False? Data fits in memory.
+            try:
+                # Use sep=';' and decimal=',' as determined from error message
+                df = pd.read_csv(fpath, low_memory=False, sep=';', decimal=',') 
+            except Exception as e:
+                print(f"    Error reading {fname}: {e}")
+                continue
+            dfs.append(df)
+        else:
+            print(f"  Warning: File {fname} not found in Inputs/ folder.")
+            
+    if not dfs:
+        print("Error: No data loaded. Exiting.")
+        return
+
+    df_combined = pd.concat(dfs, ignore_index=True)
+    print(f"Total records loaded: {len(df_combined)}")
+    
+    # Add X/Y coordinates
+    # df_combined likely has LAT/LON. Check casing.
+    # Output of Step 33 showed "LAT;LON" uppercase.
+    print("Calculating stereographic projection (X/Y)...")
+    if 'LAT' in df_combined.columns and 'LON' in df_combined.columns:
+        df_combined = add_xy_to_dataframe(df_combined, lat_col='LAT', lon_col='LON', x_col='X', y_col='Y')
+    else:
+        print("Warning: LAT/LON columns not found. Cannot calculate X/Y.")
+        # Proceed anyway? Scripts might fail or try to recalc.
+    
+    # Filter by time strictness?
+    # The files cover 4h blocks. If user asks for 5-7, we have 4-8 loaded.
+    # We could filter rows here, OR just let the analyses run on the loaded chunks.
+    # User prompt said "choose an interval... code must read the required files".
+    # Usually implies getting the relevant chunks is enough. 
+    # But filtering to exact interval is nicer.
+    # Let's start with just loading the files. Filtering by exact time might cut off valid trajectories.
+    # So we'll keep the full chunks.
+    
+    current_radar_path = os.path.join("Inputs", "P3_current_run.csv")
+    print(f"Saving merged dataset to {current_radar_path}...")
+    df_combined.to_csv(current_radar_path, index=False)
+    
     try:
         # 1. Generate Starts
         print("\n>>> STEP 1: GENERATE FLIGHT STARTS")
-        generate_starts.main()
+        generate_starts.main(radar_path=current_radar_path)
         
         # 2. Analyze Violations
         print("\n>>> STEP 2: ANALYZE VIOLATIONS")
-        analyze_violations.main()
+        analyze_violations.main(radar_path=current_radar_path)
         
         # 3. Analyze Turns
         print("\n>>> STEP 3: ANALYZE TURNS")
-        analyze_turns.main()
+        analyze_turns.main(radar_path=current_radar_path)
         
         # 4. Analyze IAS
         print("\n>>> STEP 4: ANALYZE IAS")
-        analyze_ias.main()
+        analyze_ias.main(radar_path=current_radar_path)
         
         # 5. Analyze Noise Monitor
         print("\n>>> STEP 5: ANALYZE NOISE MONITOR")
-        analyze_noise_monitor.main()
+        analyze_noise_monitor.main(radar_path=current_radar_path)
         
         # 6. Generate Maps
         print("\n>>> STEP 6: GENERATE MAPS")
-        create_advanced_interactive_map.main()
+        create_advanced_interactive_map.main(radar_path=current_radar_path)
         
         # 7. Generate Reports
         print("\n>>> STEP 7: GENERATE REPORTS")
+        # generate_reports usually reads OUTPUT csvs, so no change needed
         generate_reports.main()
         
         # 7.5. Generate Filtered Noise Visualizations

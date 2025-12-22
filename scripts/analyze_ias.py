@@ -14,13 +14,13 @@ import numpy as np
 from functions.interpolate_radar import interpolate_to_1s
 from functions.ias_analysis import analyze_flight_ias
 
-def main():
+def main(radar_path="Inputs/P3_04h_08h_with_xy.csv"):
     print("="*80)
     print("IAS ANALYSIS (Altitudes & THR)")
     print("="*80)
     
     # === CONFIGURATION ===
-    radar_path = "Inputs/P3_04h_08h_with_xy.csv"
+    # radar_path is passed as argument
     plan_path = "Inputs/P3_DEP_LEBL.xlsx"
     output_csv = "Outputs/ias_analysis.csv"
     

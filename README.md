@@ -51,11 +51,14 @@ main.py
 ├── Step 3: Analyze Turns (analyze_turns.py)
 ├── Step 4: Analyze IAS (analyze_ias.py)
 ├── Step 5: Analyze Noise Monitor (analyze_noise_monitor.py)
-├── Step 6: Generate Interactive Map (create_advanced_interactive_map.py)
-├── Step 7: Generate Reports (generate_reports.py)
-├── Step 7.5: Generate Filtered Noise Visualizations (create_filtered_plots.py)
-├── Step 8: Convert CSV to XLSX (convert_csv_to_xlsx.py)
-└── Step 9: Generate Dashboard (generate_html_dashboard)
+├── Step 6: Create Separation Plot (create_separation_plot.py)
+├── Step 6.5: Create Turn Altitude Histogram (create_turn_altitude_histogram.py)
+├── Step 6.6: Create IAS Histograms (create_ias_histograms.py)
+├── Step 7: Generate Interactive Map (create_advanced_interactive_map.py)
+├── Step 8: Generate Reports (generate_reports.py)
+├── Step 8.5: Generate Filtered Noise Visualizations (create_filtered_plots.py)
+├── Step 9: Convert CSV to XLSX (convert_csv_to_xlsx.py)
+├── Step 10: Generate Dashboard (generate_html_dashboard)
 ```
 
 ### Core Modules
@@ -193,6 +196,10 @@ All analysis files are available in both CSV and Excel formats:
 #### Visualization Files
 
 - **`Outputs/plots/*.png`**: Statistical visualizations
+  - **Separation**: `separation_evolution.png` (Time vs Distance)
+  - **Turns**: `turn_altitude_histogram.png` (Altitude at turn start)
+  - **IAS**: `ias_histogram_thr.png`, `ias_histogram_850.png`, `ias_histogram_1500.png`
+  - **Threshold**: `alt_histogram_thr.png` (Altitude at threshold)
   - TWR/TMA distance histograms
   - Violation rate bar charts
   - TWR vs TMA scatter plots

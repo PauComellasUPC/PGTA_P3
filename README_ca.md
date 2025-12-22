@@ -51,11 +51,14 @@ main.py
 ├── Pas 3: Analitzar Viratges (analyze_turns.py)
 ├── Pas 4: Analitzar IAS (analyze_ias.py)
 ├── Pas 5: Analitzar Monitor de Soroll (analyze_noise_monitor.py)
-├── Pas 6: Generar Mapa Interactiu (create_advanced_interactive_map.py)
-├── Pas 7: Generar Informes (generate_reports.py)
-├── Pas 7.5: Generar Visualitzacions de Soroll Filtrades (create_filtered_plots.py)
-├── Pas 8: Convertir CSV a XLSX (convert_csv_to_xlsx.py)
-└── Pas 9: Generar Tauler (generate_html_dashboard)
+├── Pas 6: Generar Gràfic de Separació (create_separation_plot.py)
+├── Pas 6.5: Generar Histograma Alçada Viratge (create_turn_altitude_histogram.py)
+├── Pas 6.6: Generar Histogrames IAS (create_ias_histograms.py)
+├── Pas 7: Generar Mapa Interactiu (create_advanced_interactive_map.py)
+├── Pas 8: Generar Informes (generate_reports.py)
+├── Pas 8.5: Generar Visualitzacions de Soroll Filtrades (create_filtered_plots.py)
+├── Pas 9: Convertir CSV a XLSX (convert_csv_to_xlsx.py)
+└── Pas 10: Generar Tauler (generate_html_dashboard)
 ```
 
 ### Mòduls Principals
@@ -193,6 +196,10 @@ Tots els fitxers d'anàlisi estan disponibles en format CSV i Excel:
 #### Fitxers de Visualització
 
 - **`Outputs/plots/*.png`**: Visualitzacions estadístiques
+  - **Separació**: `separation_evolution.png` (Temps vs Distància)
+  - **Viratges**: `turn_altitude_histogram.png` (Alçada inici viratge)
+  - **IAS**: `ias_histogram_thr.png`, `ias_histogram_850.png`, `ias_histogram_1500.png`
+  - **Llindar**: `alt_histogram_thr.png` (Alçada al llindar)
   - Histogrames de distàncies TWR/TMA
   - Gràfics de barres de taxes de violació
   - Diagrames de dispersió TWR vs TMA

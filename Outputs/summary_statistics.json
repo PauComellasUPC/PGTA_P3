@@ -1,18 +1,6 @@
 {
-  "total_pairs": 415,
+  "total_pairs": 103,
   "by_runway": {
-    "LEBL-24L": {
-      "total_pairs": 394,
-      "radar_twr_violations": 8,
-      "radar_tma_violations": 3,
-      "wake_twr_violations": 0,
-      "wake_tma_violations": 0,
-      "loa_violations": 74,
-      "twr_distance_mean": 4.979374844428653,
-      "twr_distance_std": 1.4703937060588026,
-      "tma_distance_mean": 4.976071971070781,
-      "tma_distance_std": 1.421360615817527
-    },
     "LEBL-06R": {
       "total_pairs": 21,
       "radar_twr_violations": 0,
@@ -24,31 +12,43 @@
       "twr_distance_std": 1.1171555318806465,
       "tma_distance_mean": 5.777374700692154,
       "tma_distance_std": 1.1686586786347457
+    },
+    "LEBL-24L": {
+      "total_pairs": 82,
+      "radar_twr_violations": 2,
+      "radar_tma_violations": 1,
+      "wake_twr_violations": 0,
+      "wake_tma_violations": 0,
+      "loa_violations": 15,
+      "twr_distance_mean": 4.747299676501416,
+      "twr_distance_std": 1.1117131719235538,
+      "tma_distance_mean": 4.75584271545902,
+      "tma_distance_std": 1.147145184773358
     }
   },
   "by_zone": {
     "TWR": {
-      "pairs_analyzed": 415,
-      "radar_violations": 8,
+      "pairs_analyzed": 103,
+      "radar_violations": 2,
       "wake_violations": 0,
-      "loa_violations": 74,
-      "violation_pct": 1.9277108433734942
+      "loa_violations": 15,
+      "violation_pct": 1.9417475728155338
     },
     "TMA": {
-      "pairs_analyzed": 361,
-      "radar_violations": 3,
+      "pairs_analyzed": 88,
+      "radar_violations": 1,
       "wake_violations": 0,
-      "violation_pct": 0.7228915662650602
+      "violation_pct": 0.9708737864077669
     }
   },
   "by_violation_type": {
     "radar_violation_twr": {
-      "count": 8,
-      "percentage": 1.9277108433734942
+      "count": 2,
+      "percentage": 1.9417475728155338
     },
     "radar_violation_tma": {
-      "count": 3,
-      "percentage": 0.7228915662650602
+      "count": 1,
+      "percentage": 0.9708737864077669
     },
     "wake_violation_twr": {
       "count": 0,
@@ -59,42 +59,26 @@
       "percentage": 0.0
     },
     "loa_violation": {
-      "count": 74,
-      "percentage": 17.83132530120482
+      "count": 15,
+      "percentage": 14.563106796116504
     }
   },
   "by_wake_category": {
     "Media": {
-      "count": 386,
-      "mean_distance": 4.844519545303213,
+      "count": 101,
+      "mean_distance": 4.9047564284456575,
       "min_distance": 2.8213432199504087,
-      "max_distance": 10.25674447261167,
-      "p95_distance": 7.377060953309498,
-      "std_distance": 1.3160686154955392
+      "max_distance": 8.351687033236285,
+      "p95_distance": 7.109680271062236,
+      "std_distance": 1.1407166137183535
     },
     "Pesada": {
-      "count": 27,
-      "mean_distance": 7.386700939489872,
-      "min_distance": 5.7094389530457645,
-      "max_distance": 9.724363577481252,
-      "p95_distance": 9.449396400007581,
-      "std_distance": 1.1802282020589516
-    },
-    "Ligera": {
-      "count": 1,
-      "mean_distance": 3.853357062313704,
-      "min_distance": 3.853357062313704,
-      "max_distance": 3.853357062313704,
-      "p95_distance": 3.853357062313704,
-      "std_distance": NaN
-    },
-    "Super Pesada": {
-      "count": 1,
-      "mean_distance": 9.38001742046033,
-      "min_distance": 9.38001742046033,
-      "max_distance": 9.38001742046033,
-      "p95_distance": 9.38001742046033,
-      "std_distance": NaN
+      "count": 2,
+      "mean_distance": 7.341664915628005,
+      "min_distance": 7.055046810680803,
+      "max_distance": 7.628283020575206,
+      "p95_distance": 7.599621210080486,
+      "std_distance": 0.40533921123800737
     }
   },
   "by_sid": {},

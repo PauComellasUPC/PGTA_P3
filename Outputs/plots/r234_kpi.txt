@@ -1,3 +1,0 @@
-R-234 Crossing KPI
-==================
-Flights crossing R-234: 0/90 (0.0%)

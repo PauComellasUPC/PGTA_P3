@@ -5,7 +5,6 @@ import webbrowser
 import shutil
 
 import warnings
-# Suppress FutureWarnings as requested
 warnings.simplefilter(action='ignore', category=FutureWarning)
 
 import pandas as pd
@@ -416,9 +415,6 @@ def main():
         print(f"PIPELINE COMPLETE in {elapsed:.1f} seconds")
         print(f"Dashboard available at: {dashboard_path}")
         print("="*80)
-        
-        # Optional: Open dashboard
-        # webbrowser.open(dashboard_path)
         
     except Exception as e:
         print(f"\nERROR IN PIPELINE: {e}")

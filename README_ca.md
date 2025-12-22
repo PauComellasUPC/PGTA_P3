@@ -16,12 +16,20 @@ Aquest pipeline analitza dades de vols de sortida de l'Aeroport de Barcelona El 
 
 ---
 
-## Inici Ràpid
-
-### Prerequisits
+# Inici Ràpid
+## Prerequisits
+Se suposa que l'usuari disposa del Python i el té agregat al path.
 
 ```bash
-pip install pandas numpy openpyxl folium matplotlib
+python -m venv .venv
+```
+
+```bash
+.venv\Scripts\activate
+```
+
+```bash
+pip install -r requirements.txt
 ```
 
 ### Executar el Pipeline
@@ -35,8 +43,6 @@ El pipeline:
 2. Generarà resultats d'anàlisi al directori `Outputs/`
 3. Crearà mapes interactius i visualitzacions
 4. Generarà un tauler HTML a `dashboard.html`
-
-**Temps d'execució**: ~40 segons
 
 ---
 

@@ -20,8 +20,18 @@ This pipeline analyzes departure flight data from Barcelona El Prat Airport (LEB
 
 ### Prerequisites
 
+It is assumed that the user has Python installed and added to the path.
+
 ```bash
-pip install pandas numpy openpyxl folium matplotlib
+python -m venv .venv
+```
+
+```bash
+.venv\Scripts\activate
+```
+
+```bash
+pip install -r requirements.txt
 ```
 
 ### Running the Pipeline
@@ -36,7 +46,7 @@ The pipeline will:
 3. Create interactive maps and visualizations
 4. Generate an HTML dashboard at `dashboard.html`
 
-**Execution time**: ~40 seconds
+
 
 ---
 

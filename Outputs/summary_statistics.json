@@ -1,6 +1,18 @@
 {
-  "total_pairs": 103,
+  "total_pairs": 104,
   "by_runway": {
+    "LEBL-24L": {
+      "total_pairs": 83,
+      "radar_twr_violations": 2,
+      "radar_tma_violations": 1,
+      "wake_twr_violations": 0,
+      "wake_tma_violations": 0,
+      "loa_violations": 16,
+      "twr_distance_mean": 4.771117076848051,
+      "twr_distance_std": 1.1260184014942425,
+      "tma_distance_mean": 4.785557077193704,
+      "tma_distance_std": 1.1656227868418916
+    },
     "LEBL-06R": {
       "total_pairs": 21,
       "radar_twr_violations": 0,
@@ -12,43 +24,31 @@
       "twr_distance_std": 1.1171555318806465,
       "tma_distance_mean": 5.777374700692154,
       "tma_distance_std": 1.1686586786347457
-    },
-    "LEBL-24L": {
-      "total_pairs": 82,
-      "radar_twr_violations": 2,
-      "radar_tma_violations": 1,
-      "wake_twr_violations": 0,
-      "wake_tma_violations": 0,
-      "loa_violations": 15,
-      "twr_distance_mean": 4.747299676501416,
-      "twr_distance_std": 1.1117131719235538,
-      "tma_distance_mean": 4.75584271545902,
-      "tma_distance_std": 1.147145184773358
     }
   },
   "by_zone": {
     "TWR": {
-      "pairs_analyzed": 103,
+      "pairs_analyzed": 104,
       "radar_violations": 2,
       "wake_violations": 0,
-      "loa_violations": 15,
-      "violation_pct": 1.9417475728155338
+      "loa_violations": 16,
+      "violation_pct": 1.9230769230769231
     },
     "TMA": {
-      "pairs_analyzed": 88,
+      "pairs_analyzed": 89,
       "radar_violations": 1,
       "wake_violations": 0,
-      "violation_pct": 0.9708737864077669
+      "violation_pct": 0.9615384615384616
     }
   },
   "by_violation_type": {
     "radar_violation_twr": {
       "count": 2,
-      "percentage": 1.9417475728155338
+      "percentage": 1.9230769230769231
     },
     "radar_violation_tma": {
       "count": 1,
-      "percentage": 0.9708737864077669
+      "percentage": 0.9615384615384616
     },
     "wake_violation_twr": {
       "count": 0,
@@ -59,18 +59,18 @@
       "percentage": 0.0
     },
     "loa_violation": {
-      "count": 15,
-      "percentage": 14.563106796116504
+      "count": 16,
+      "percentage": 15.384615384615385
     }
   },
   "by_wake_category": {
     "Media": {
-      "count": 101,
-      "mean_distance": 4.9047564284456575,
+      "count": 102,
+      "mean_distance": 4.922593560571407,
       "min_distance": 2.8213432199504087,
       "max_distance": 8.351687033236285,
-      "p95_distance": 7.109680271062236,
-      "std_distance": 1.1407166137183535
+      "p95_distance": 7.095336312105121,
+      "std_distance": 1.149262171475866
     },
     "Pesada": {
       "count": 2,

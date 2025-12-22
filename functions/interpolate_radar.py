@@ -10,28 +10,6 @@ from typing import Optional
 def interpolate_to_1s(df: pd.DataFrame, 
                       callsign_col: str = 'callsign',
                       time_col: str = 'timestamp') -> pd.DataFrame:
-    """
-    Resample radar data to 1s intervals using appropriate interpolation methods.
-    
-    Interpolation methods:
-    - Position (x, y): Linear 2D interpolation
-    - Altitude: IVV-based derivative: Alt(t+k) = Alt(t) + IVV(t)*(k/60)
-    - 4s parameters (IAS, HDG, IVV): Hold constant (forward fill)
-    - 16s parameters (RA, TTA, GS, TAR): Hold constant (forward fill)
-    
-    Args:
-        df: DataFrame with radar data, must contain at minimum:
-            - callsign_col: Flight identifier
-            - time_col: Timestamp column (datetime or seconds)
-            - x, y: Stereographic coordinates (NM)
-            - h or alt: Altitude (ft)
-            - ivv: Inertial vertical velocity (ft/min)
-        callsign_col: Name of callsign column
-        time_col: Name of timestamp column
-        
-    Returns:
-        DataFrame resampled to 1s intervals
-    """
     
     # Ensure time is numeric (seconds from start)
     df = df.copy()
@@ -111,9 +89,6 @@ def interpolate_to_1s(df: pd.DataFrame,
             # No IVV, just linear interpolation
             interp_df[alt_col] = np.interp(time_grid, group[time_numeric], group[alt_col])
             
-        # 3. Interpolate 4s parameters (IAS, HDG, IVV)
-        # IAS, IVV: Linear
-        # HDG: Angular
         
         # IAS
         if 'ias' in group.columns:
@@ -130,9 +105,6 @@ def interpolate_to_1s(df: pd.DataFrame,
         if 'ivv' in group.columns and 'ivv' not in interp_df.columns:
              interp_df['ivv'] = np.interp(time_grid, group[time_numeric], group['ivv'])
 
-        # 4. Interpolate 16s parameters (RA, TTA, GS, TAR)
-        # RA, TTA: Angular
-        # GS, TAR: Linear
         
         # RA
         ra_col = 'ra' if 'ra' in group.columns else 'roll_angle' if 'roll_angle' in group.columns else None
@@ -156,10 +128,6 @@ def interpolate_to_1s(df: pd.DataFrame,
         if tar_col:
             interp_df[tar_col] = np.interp(time_grid, group[time_numeric], group[tar_col])
                 
-        # 5. Copy other columns (lat, lon, track_number, etc.) using forward fill or interpolation
-        # We prefer forward fill for categorical/ID columns, and maybe linear for others?
-        # To be safe, we'll stick to the existing logic for "other" columns, 
-        # but ensure we don't overwrite what we just interpolated.
         
         processed_cols = ['x', 'y', alt_col, 'ivv', 'ias', 'indicated_airspeed', hdg_col, ra_col, tta_col, gs_col, tar_col]
         processed_cols = [c for c in processed_cols if c is not None]
@@ -207,22 +175,9 @@ def interpolate_angles(target_times, known_times, known_angles):
     known_unwrapped = np.unwrap(known_rad)
     # Interpolate
     target_unwrapped = np.interp(target_times, known_times, known_unwrapped)
-    # Wrap back to degrees (result will be continuous, but we might want to normalize to 0-360 or -180-180)
-    # If input was 0-360, we normalize to 0-360.
-    # If input was -180-180, we normalize to -180-180?
-    # Actually, np.rad2deg returns the unwrapped value.
-    # We should normalize based on input range?
-    # For simplicity, we normalize to 0-360 for HDG/TTA.
-    # For RA, it might be signed.
-    # Let's just return degrees. If it was -10 and goes to +10, it passes through 0.
-    # If it was 350 and goes to 10, unwrap makes it 350 -> 370.
-    # We should probably normalize to 0-360 for TTA/HDG.
-    # But for RA, we might want -180 to 180.
-    # Let's check the range of input.
     
     res_deg = np.rad2deg(target_unwrapped)
     
-    # Heuristic: if input min < 0, assume -180 to 180. Else 0-360.
     if np.min(known_angles) < 0:
         # Normalize to -180 to 180
         return (res_deg + 180) % 360 - 180

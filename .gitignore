@@ -6,6 +6,13 @@ __pycache__/
 # C extensions
 *.so
 
+# Entorno virtual
+.venv/
+
+# Cache de Python (en cualquier carpeta)
+
+**/__pycache__/
+
 # Distribution / packaging
 .Python
 build/

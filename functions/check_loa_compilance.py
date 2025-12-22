@@ -146,23 +146,14 @@ def _load_same_sid_sets(runway: str):
 # ---------- Normalización de procedimientos (SIDs) ----------
 
 def _sid_base(proc: str) -> str:
-    """
-    Devuelve el nombre base de la SID (primeras 5 letras).
-    Ej.: 'LOTOS1C' -> 'LOTOS' ; 'LARPA4R' -> 'LARPA'
-    """
+  
     s = str(proc).strip().upper()
     m = re.match(r'([A-Z]{5})', s)
     return m.group(1) if m else ""
 
 
 def _proc_to_table_key(proc: str, runway: str) -> str:
-    """
-    Convierte un ProcDesp a la clave usada en las tablas: BASE-<C|R>
-    - BASE = primeras 5 letras del nombre de la SID (p. ej., LOTOS, LARPA, OLOXO, GRAUS...)
-    - 24L -> sufijo '-C'
-    - 06R -> sufijo '-R'
-    Si la pista es distinta a 24L/06R, devuelve '' para forzar 'distinta SID'.
-    """
+
     if pd.isna(proc) or proc is None:
         return ""
     base = _sid_base(proc)
@@ -173,13 +164,7 @@ def _proc_to_table_key(proc: str, runway: str) -> str:
 
 
 def _are_same_sid(proc_prec: str, proc_foll: str, runway_prec: str, runway_foll: str) -> bool:
-    """
-    Determina si ambos procedimientos pertenecen a la misma columna de la tabla de la pista.
-    Criterios:
-    - Si falta uno o ambos procedimientos, o son '-', devuelve False (distinta SID).
-    - Si las pistas no coinciden, devuelve False.
-    - Para comparar, se usa la clave BASE-<C|R> construida con las 5 letras base y la pista.
-    """
+
     # 1) Procedimientos válidos
     if (proc_prec is None) or (proc_foll is None):
         return False
@@ -210,9 +195,7 @@ def _are_same_sid(proc_prec: str, proc_foll: str, runway_prec: str, runway_foll:
     return False
 
 
-# ---------- Matriz mínima LoA (imagen adjunta) ----------
-# Verified against user provided image:
-# HP/R/LP/NR+/NR-/NO REACTOR vs same/diff SID
+# ---------- Matriz mínima LoA ----------
 LOA_MIN_NM = {
     "HP": {
         "HP": {"same": 5, "diff": 3},
@@ -300,18 +283,7 @@ def _lookup_min_nm(group_prec, group_foll, same_sid: bool):
 
 def check_loa_compliance(df_pairs: pd.DataFrame,
                          path_class="Inputs/Tabla_Clasificacion_aeronaves.xlsx") -> pd.DataFrame:
-    """
-    df_pairs: resultado de get_twr_tma_distances() con columnas:
-      - ac_type_preceding, ac_type_following, proc_preceding, proc_following,
-        runway_preceding, runway_following, distance_twr_nm, distance_tma_nm
-    Devuelve df con columnas añadidas, evaluando LoA SOLO en TWR:
-      - engine_group_preceding, engine_group_following
-      - same_runway, same_sid
-      - loa_min_required_nm
-      - twr_ok, tma_ok (True por convención), loa_ok
-      - reason
-    Las filas sin engine group en cualquiera de los vuelos se consideran mal formadas y se excluyen.
-    """
+
     df = df_pairs.copy()
 
     # 1) Clasificación ICAO -> grupo con fallback
@@ -381,6 +353,4 @@ def check_loa_compliance(df_pairs: pd.DataFrame,
                                                              df["distance_twr_nm"],
                                                              df["loa_min_required_nm"])]
 
-    # 6) Devolver solo bien formadas; si quieres las mal formadas, descomenta:
-    # return df, df_bad
     return df

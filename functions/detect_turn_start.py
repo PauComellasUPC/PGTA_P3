@@ -8,8 +8,6 @@ ROLL_THRESHOLD_DEG = 3.0
 MIN_TURN_ALT_FT = 500.0
 TURN_TRACK_DIFF_THRESHOLD = 5.0  # diferencia de TTA respecto a 240º para considerar que empieza el giro
 
-# DVOR BCN coordinates from constants
-# R-234 radial from DVOR BCN (equivalente a la recta costera del AIP)
 RADIAL_LIMIT_DEG = 234.0
 
 def calculate_bearing(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -51,13 +49,7 @@ def check_radial_compliance(lat: float, lon: float, alt_ft: float) -> Tuple[bool
         return False, radial_from_dvor
 
 def detect_turn_start_for_flight(group: pd.DataFrame) -> pd.Series:
-    """
-    Detecta el inicio de viraje de un vuelo:
-    - Usa roll (ROLL) como indicio de viraje.
-    - Añade detección aproximada por variación de True Track Angle (track_rate/TTA)
-      respecto al rumbo pista 24L (~240º).
-    - Aplica la restricción AIP de no sobrepasar R-234 por debajo de 500 ft.
-    """
+
     g = group.sort_values("time_seconds").copy()
 
     # Identificadores básicos

@@ -126,20 +126,6 @@ def analyze_all_trajectories(
     monitor_y: Optional[float] = None,
     callsign_col: str = 'callsign'
 ) -> pd.DataFrame:
-    """
-    Analyze all trajectories in a DataFrame.
-    
-    Args:
-        df_trajectories: DataFrame with all trajectory data
-        monitor_lat: Monitor latitude
-        monitor_lon: Monitor longitude
-        monitor_x: Monitor x coordinate (NM)
-        monitor_y: Monitor y coordinate (NM)
-        callsign_col: Column name for callsign grouping
-        
-    Returns:
-        DataFrame with one row per trajectory containing distance analysis
-    """
     results = []
     
     for callsign, group in df_trajectories.groupby(callsign_col):
@@ -173,18 +159,6 @@ def plot_trajectory_with_sonometre(
     x_col: str = 'x',
     y_col: str = 'y'
 ) -> None:
-    """
-    Plot a trajectory with the noise monitor location and minimum distance point.
-    
-    Args:
-        df_trajectory: DataFrame with trajectory data
-        callsign: Callsign to plot
-        monitor_x: Monitor x coordinate (NM)
-        monitor_y: Monitor y coordinate (NM)
-        output_path: Path to save PNG (if None, shows plot)
-        x_col: Column name for x coordinate
-        y_col: Column name for y coordinate
-    """
     # Filter for specific callsign
     traj = df_trajectory[df_trajectory['callsign'] == callsign].copy()
     

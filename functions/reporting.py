@@ -26,19 +26,6 @@ def load_pipeline_outputs(
     noise_path: str = "Outputs/noise_monitor_analysis.csv",
     plan_path: str = "Inputs/P3_DEP_LEBL.xlsx"
 ) -> Dict[str, pd.DataFrame]:
-    """
-    Load all partial CSV outputs from the P3 pipeline.
-    
-    Args:
-        violations_path: Path to separation violations CSV
-        turns_path: Path to turn detection CSV
-        ias_path: Path to IAS analysis CSV
-        noise_path: Path to noise monitor CSV
-        plan_path: Path to flight plan Excel
-        
-    Returns:
-        Dictionary with DataFrames: 'violations', 'turns', 'ias', 'noise', 'plan'
-    """
     data = {}
     
     # Load violations (pair-based)
@@ -145,29 +132,7 @@ def load_pipeline_outputs(
 
 
 def create_master_events(data: Dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """
-    Create consolidated master_events.csv with all required fields.
     
-    Required fields per project PDF:
-    - Pair callsigns
-    - ATOT (Actual Time of Takeoff)
-    - TWR ToD and distance
-    - TMA ToD and distance
-    - Radar separation violations (TWR/TMA)
-    - Wake turbulence violations (TWR/TMA)
-    - LoA violations
-    - Wake categories
-    - Engine types
-    - SID pair
-    - Aircraft models
-    - Runway
-    
-    Args:
-        data: Dictionary of DataFrames from load_pipeline_outputs()
-        
-    Returns:
-        Consolidated DataFrame with all events
-    """
     df_violations = data.get('violations', pd.DataFrame())
     
     if df_violations.empty:
@@ -405,16 +370,12 @@ def plot_distance_distributions(
         distances = master['tma_distance_nm'].dropna()
         
         if len(distances) > 0:
-            # Create histogram with bins aligned so 3.0 NM falls precisely between bins
-            # Use bin width of 0.1 NM and ensure bins are aligned to 0.1 NM boundaries
-            # This ensures 3.0 NM (which is a multiple of 0.1) falls exactly at a bin edge
+            
             
             min_dist = np.floor(distances.min() * 10) / 10  # Round down to nearest 0.1
             max_dist = np.ceil(distances.max() * 10) / 10   # Round up to nearest 0.1
             
-            # Create bins with 0.1 NM width, starting from a multiple of 0.1
-            # Ensure we start from a value where 3.0 will be at a bin edge
-            # Since bin width is 0.1, and 3.0 is a multiple of 0.1, this will work
+            
             bins = np.arange(min_dist, max_dist + 0.1, 0.1)
             
             n, bins, patches = ax.hist(distances, bins=bins, edgecolor='black', alpha=0.7, color='steelblue')

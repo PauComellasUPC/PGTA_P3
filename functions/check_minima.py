@@ -1,4 +1,4 @@
-# functions/check_minima.py
+
 """
 Verificación de incumplimientos de separación mínima (3 NM)
 Proyecto 3 - PGTA

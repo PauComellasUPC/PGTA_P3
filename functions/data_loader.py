@@ -116,8 +116,8 @@ def load_and_filter_data(
         Tuple of (filtered_radar_df, flight_plan_df)
     """
     if verbose:
-        print("Loading and filtering data...")
-        print(f"  Allowed runways: {ALLOWED_RUNWAYS}")
+        print("Carregant i filtrant dades...")
+        print(f"  Pistes permeses: {ALLOWED_RUNWAYS}")
     
     # Load flight plan
     if not os.path.exists(plan_path):
@@ -126,7 +126,7 @@ def load_and_filter_data(
     df_plan = pd.read_excel(plan_path)
     
     if verbose:
-        print(f"  Loaded {len(df_plan)} flight plans")
+        print(f"  Carregats {len(df_plan)} plans de vol")
     
     # === ASSIGN MISSING SIDS ===
     df_plan = _assign_missing_sids(df_plan, verbose=verbose)
@@ -147,7 +147,7 @@ def load_and_filter_data(
     
     if sort_cols:
         if verbose:
-            print(f"  Sorting flight plan by {sort_cols}...")
+            print(f"  Ordenant pla de vol per {sort_cols}...")
         df_plan = df_plan.sort_values(sort_cols)
     
     # === HANDLE DUPLICATE CALLSIGNS FIRST (before runway filtering) ===
@@ -158,8 +158,8 @@ def load_and_filter_data(
     duplicates = df_plan[df_plan.duplicated(subset=['callsign_norm'], keep=False)]
     if not duplicates.empty:
         if verbose:
-            print(f"  Found {len(duplicates)} flights with duplicate callsigns.")
-            print(f"  Creating unique IDs for each departure...")
+            print(f"  Trobats {len(duplicates)} vols amb indicatius duplicats.")
+            print(f"  Creant IDs únics per a cada sortida...")
         
         # Create a unique ID by combining callsign with a counter
         # Use groupby + cumcount to assign sequential numbers
@@ -183,7 +183,7 @@ def load_and_filter_data(
         df_plan = df_plan.drop(columns=['callsign_suffix', 'callsign_unique'])
         
         if verbose:
-            print(f"  Created unique IDs for {len(duplicates)} duplicate flights")
+            print(f"  Creats IDs únics per a {len(duplicates)} vols duplicats")
     
     # === NOW FILTER BY RUNWAY (after splitting) ===
     # This ensures that if ICC03_1 is from 24L and ICC03_2 is from 25R,
@@ -191,10 +191,10 @@ def load_and_filter_data(
     df_plan_filtered = df_plan[df_plan['PistaDesp'].isin(ALLOWED_RUNWAYS)].copy()
     
     if verbose:
-        print(f"  Filtered to {len(df_plan_filtered)} flights on runways {ALLOWED_RUNWAYS}")
+        print(f"  Filtrat a {len(df_plan_filtered)} vols a les pistes {ALLOWED_RUNWAYS}")
         for runway in ALLOWED_RUNWAYS:
             count = len(df_plan_filtered[df_plan_filtered['PistaDesp'] == runway])
-            print(f"    - {runway}: {count} flights")
+            print(f"    - {runway}: {count} vols")
     
     # Get valid callsigns (now unique)
     # Note: Radar data still has original callsigns, so we need to match them carefully
@@ -204,7 +204,7 @@ def load_and_filter_data(
     if not os.path.exists(radar_path):
         raise FileNotFoundError(f"Radar data not found: {radar_path}")
     
-    df_radar = pd.read_csv(radar_path, low_memory=False)
+    df_radar = pd.read_csv(radar_path, low_memory=False, sep=';', decimal=',')
     
     if verbose:
         print(f"  Loaded {len(df_radar)} radar records")

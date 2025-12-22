@@ -3,6 +3,11 @@ import os
 import time
 import webbrowser
 import shutil
+
+import warnings
+# Suppress FutureWarnings as requested
+warnings.simplefilter(action='ignore', category=FutureWarning)
+
 import pandas as pd
 from functions.geo_utils import add_xy_to_dataframe
 
@@ -15,6 +20,9 @@ from scripts import analyze_ias
 from scripts import analyze_noise_monitor
 from scripts import create_advanced_interactive_map
 from scripts import generate_reports
+from scripts import create_separation_plot
+from scripts import create_turn_altitude_histogram
+from scripts import create_ias_histograms
 
 def generate_html_dashboard():
     
@@ -142,13 +150,82 @@ def generate_html_dashboard():
             
             <h2>3. Visualizations</h2>
             <div class="grid">
+    
+                <div class="card">
+                    <h3>Evolució de Separació</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/separation_evolution.png" target="_blank">
+                            <img src="Outputs/plots/separation_evolution.png" alt="Evolució de Separació">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Alçada Inici Viratge</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/turn_altitude_histogram.png" target="_blank">
+                            <img src="Outputs/plots/turn_altitude_histogram.png" alt="Alçada Inici Viratge">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>IAS al Llindar</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/ias_histogram_thr.png" target="_blank">
+                            <img src="Outputs/plots/ias_histogram_thr.png" alt="IAS Thr">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Alçada al Llindar</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/alt_histogram_thr.png" target="_blank">
+                            <img src="Outputs/plots/alt_histogram_thr.png" alt="Alçada Thr">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>IAS a 850 ft</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/ias_histogram_850.png" target="_blank">
+                            <img src="Outputs/plots/ias_histogram_850.png" alt="IAS 850ft">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>IAS a 1500 ft</h3>
+                    <div class="img-container">
+                        <a href="Outputs/plots/ias_histogram_1500.png" target="_blank">
+                            <img src="Outputs/plots/ias_histogram_1500.png" alt="IAS 1500ft">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Noise Compliance Bar</h3>
     """
     
-    # Add plots if they exist (skip first 2 which are old boxplots)
+    # Add plots if they exist (skip already added ones)
     plots_dir = "Outputs/plots"
+    existing_cards = [
+        "separation_evolution.png", 
+        "turn_altitude_histogram.png", 
+        "ias_histogram_thr.png", 
+        "alt_histogram_thr.png", 
+        "ias_histogram_850.png", 
+        "ias_histogram_1500.png"
+    ]
+    
     if os.path.exists(plots_dir):
         plot_files = sorted([f for f in os.listdir(plots_dir) if f.endswith(".png")])
         for file in plot_files:
+            if file in existing_cards:
+                continue
+                
             html_content += f"""
                 <div class="card">
                     <h3>{file.replace('.png', '').replace('_', ' ').title()}</h3>
@@ -183,7 +260,7 @@ def main():
     print("PGTA PROJECT 3 - MAIN ANALYSIS PIPELINE")
     print("="*80)
     
-    # === TIME INTERVAL SELECTION ===
+    #=== TIME INTERVAL SELECTION ===
     print("\n>>> TIME INTERVAL SELECTION")
     try:
         start_hour_input = input("Enter start hour (0-24) [default: 4]: ").strip()
@@ -271,7 +348,7 @@ def main():
     
     current_radar_path = os.path.join("Inputs", "P3_current_run.csv")
     print(f"Saving merged dataset to {current_radar_path}...")
-    df_combined.to_csv(current_radar_path, index=False)
+    df_combined.to_csv(current_radar_path, index=False, sep=';', decimal=',')
     
     try:
         # 1. Generate Starts
@@ -291,11 +368,23 @@ def main():
         analyze_ias.main(radar_path=current_radar_path)
         
         # 5. Analyze Noise Monitor
-        print("\n>>> STEP 5: ANALYZE NOISE MONITOR")
+        print("\n>>> PAS 5: ANÀLISI MONITOR DE SOROLL")
         analyze_noise_monitor.main(radar_path=current_radar_path)
         
-        # 6. Generate Maps
-        print("\n>>> STEP 6: GENERATE MAPS")
+        # 6. Create Separation Plot (NEW)
+        print("\n>>> PAS 6: GENERAR GRÀFIC DE SEPARACIÓ")
+        create_separation_plot.main()
+
+        # 6.5 Create Turn Altitude Histogram (NEW)
+        print("\n>>> PAS 6.5: GENERAR HISTOGRAMA ALÇADA VIRATGE")
+        create_turn_altitude_histogram.main()
+
+        # 6.6 Create IAS Histograms (NEW)
+        print("\n>>> PAS 6.6: GENERAR HISTOGRAMES IAS")
+        create_ias_histograms.main()
+        
+        # 9. Create Map
+        print("\n>>> PAS 7: GENERAR MAPA INTERACTIU")
         create_advanced_interactive_map.main(radar_path=current_radar_path)
         
         # 7. Generate Reports
@@ -319,7 +408,7 @@ def main():
         html_reports.main()
         
         # 10. Generate Dashboard
-        print("\n>>> STEP 10: GENERATE DASHBOARD")
+        print("\n>>> PAS 10: GENERAR DASHBOARD")
         dashboard_path = generate_html_dashboard()
         
         elapsed = time.time() - start_time

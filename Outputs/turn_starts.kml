@@ -24,6 +24,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>AEA38LZ</name>
+      <description><![CDATA[Callsign: AEA38LZ<br/>Method: HDG_Deriv<br/>Alt: 626.6 ft<br/>Time: 2000-01-01 06:48:51.789000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0668104838100003,41.2790556132,626.5508866200556</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>AEA46CY</name>
       <description><![CDATA[Callsign: AEA46CY<br/>Method: HDG_Deriv<br/>Alt: 398.3 ft<br/>Time: 2000-01-01 18:44:29.055000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -38,6 +47,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.073059175759916,41.28171314700274,315.4228809779622</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>AEA68NT</name>
+      <description><![CDATA[Callsign: AEA68NT<br/>Method: HDG_Deriv<br/>Alt: 404.4 ft<br/>Time: 2000-01-01 07:54:02.742000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0711518276397207,41.281035660379246,404.4116128646761</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -87,11 +105,29 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>ANE53GX</name>
+      <description><![CDATA[Callsign: ANE53GX<br/>Method: HDG_Deriv<br/>Alt: 384.0 ft<br/>Time: 2000-01-01 07:32:48.391000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.071438012054795,41.28126481455791,383.9972662081438</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>ASL18J</name>
       <description><![CDATA[Callsign: ASL18J<br/>Method: HDG_Deriv<br/>Alt: 559.6 ft<br/>Time: 2000-01-01 21:34:17.875000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.069802959327498,41.2807141962525,559.5691329030033</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>BAW47C</name>
+      <description><![CDATA[Callsign: BAW47C<br/>Method: HDG_Deriv<br/>Alt: 607.2 ft<br/>Time: 2000-01-01 06:00:31.492000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.070808594805391,41.280759330898206,607.1955610048618</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -150,11 +186,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>BTX6F</name>
+      <description><![CDATA[Callsign: BTX6F<br/>Method: HDG_Deriv<br/>Alt: 932.8 ft<br/>Time: 2000-01-01 07:26:40.828000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.076166810455912,41.28214549873747,932.7509072527504</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>DAH2015</name>
       <description><![CDATA[Callsign: DAH2015<br/>Method: HDG_Deriv<br/>Alt: 939.9 ft<br/>Time: 2000-01-01 20:15:12.883000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0584052649425026,41.275917071125,939.8742980821577</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>DAL251</name>
+      <description><![CDATA[Callsign: DAL251<br/>Method: HDG_Deriv<br/>Alt: 663.8 ft<br/>Time: 2000-01-01 07:46:27.352000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.067736198075003,41.279774564435,663.7516007817987</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>DLH03K</name>
+      <description><![CDATA[Callsign: DLH03K<br/>Method: HDG_Deriv<br/>Alt: 424.7 ft<br/>Time: 2000-01-01 05:17:02.820000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.079693859825697,41.28397936833665,424.66565171500986</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -195,6 +258,24 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>DLH97F</name>
+      <description><![CDATA[Callsign: DLH97F<br/>Method: HDG_Deriv<br/>Alt: 504.8 ft<br/>Time: 2000-01-01 06:07:10.969000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.07381875733533,41.28197410892216,504.7817990808086</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>DLH98Y</name>
+      <description><![CDATA[Callsign: DLH98Y<br/>Method: HDG_Deriv<br/>Alt: 457.2 ft<br/>Time: 2000-01-01 06:05:47.086000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0722577895484027,41.28148799221307,457.2086541282617</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>DNA412</name>
       <description><![CDATA[Callsign: DNA412<br/>Method: HDG_Deriv<br/>Alt: 566.2 ft<br/>Time: 2000-01-01 17:43:14.672000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -209,6 +290,24 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0701685022754477,41.28081557709581,540.0193711447196</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>EJU14CG</name>
+      <description><![CDATA[Callsign: EJU14CG<br/>Method: HDG_Deriv<br/>Alt: 504.5 ft<br/>Time: 2000-01-01 05:22:14.461000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0717726929540907,41.28119458550399,504.50883334559546</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>EJU37TW</name>
+      <description><![CDATA[Callsign: EJU37TW<br/>Method: HDG_Deriv<br/>Alt: 504.6 ft<br/>Time: 2000-01-01 06:31:29.117000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0691342589396213,41.28019233533932,504.5706303813327</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -258,6 +357,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>EJU86XG</name>
+      <description><![CDATA[Callsign: EJU86XG<br/>Method: HDG_Deriv<br/>Alt: 429.5 ft<br/>Time: 2000-01-01 05:59:23.563000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0741909517070116,41.28207003675318,429.4538786685328</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>ELY392</name>
       <description><![CDATA[Callsign: ELY392<br/>Method: HDG_Deriv<br/>Alt: 410.5 ft<br/>Time: 2000-01-01 21:17:47.320000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -299,6 +407,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.071763251299897,41.28147971819361,402.2823236849887</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>EWG81R</name>
+      <description><![CDATA[Callsign: EWG81R<br/>Method: HDG_Deriv<br/>Alt: 480.0 ft<br/>Time: 2000-01-01 06:56:59.133000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.073587850772105,41.281917879128265,480.01126154707555</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -357,6 +474,42 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>IBE04GZ</name>
+      <description><![CDATA[Callsign: IBE04GZ<br/>Method: HDG_Deriv<br/>Alt: 319.3 ft<br/>Time: 2000-01-01 06:15:50.281000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075028511613546,41.28240319641434,319.2648612802924</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IBE04LK</name>
+      <description><![CDATA[Callsign: IBE04LK<br/>Method: HDG_Deriv<br/>Alt: 457.6 ft<br/>Time: 2000-01-01 07:44:31.453000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.076694806469124,41.283221585326196,457.6368751795486</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IBE04RC</name>
+      <description><![CDATA[Callsign: IBE04RC<br/>Method: HDG_Deriv<br/>Alt: 511.0 ft<br/>Time: 2000-01-01 05:21:02.555000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.072887388512788,41.28158326695446,510.993334306483</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IBE04YC</name>
+      <description><![CDATA[Callsign: IBE04YC<br/>Method: HDG_Deriv<br/>Alt: 505.1 ft<br/>Time: 2000-01-01 07:11:37.992000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0767294065344313,41.283098971032935,505.1312825674319</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>IBE04YG</name>
       <description><![CDATA[Callsign: IBE04YG<br/>Method: HDG_Deriv<br/>Alt: 710.7 ft<br/>Time: 2000-01-01 16:45:43.992000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -384,6 +537,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>KLM1498</name>
+      <description><![CDATA[Callsign: KLM1498<br/>Method: HDG_Deriv<br/>Alt: 596.2 ft<br/>Time: 2000-01-01 07:41:11.766000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0654001796880457,41.2792509378837,596.1855446717942</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>KLM16K</name>
       <description><![CDATA[Callsign: KLM16K<br/>Method: HDG_Deriv<br/>Alt: 560.1 ft<br/>Time: 2000-01-01 16:17:46.547000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -398,6 +560,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0663774574950087,41.27958332097305,633.1458674201625</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>LHX06E</name>
+      <description><![CDATA[Callsign: LHX06E<br/>Method: HDG_Deriv<br/>Alt: 523.8 ft<br/>Time: 2000-01-01 07:31:20.477000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075126938630139,41.282366166,523.7550237707306</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -420,6 +591,24 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>NJE838T</name>
+      <description><![CDATA[Callsign: NJE838T<br/>Method: HDG_Deriv<br/>Alt: 950.0 ft<br/>Time: 2000-01-01 07:17:45.516000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0733195940249995,41.280197116905,949.998054919192</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>NSZ5528</name>
+      <description><![CDATA[Callsign: NSZ5528<br/>Method: HDG_Deriv<br/>Alt: 302.0 ft<br/>Time: 2000-01-01 06:17:14.195000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.071505714865537,41.28114065916335,302.04530610463445</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>OOVMF</name>
       <description><![CDATA[Callsign: OOVMF<br/>Method: HDG_Deriv<br/>Alt: 631.7 ft<br/>Time: 2000-01-01 16:40:56.391000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -434,6 +623,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.066360168203592,41.27881938894212,876.7402281589749</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>QTR138</name>
+      <description><![CDATA[Callsign: QTR138<br/>Method: HDG_Deriv<br/>Alt: 554.5 ft<br/>Time: 2000-01-01 07:24:13.086000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.064122067484999,41.27843223387,554.5223659469399</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -474,11 +672,56 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>RYR23VU</name>
+      <description><![CDATA[Callsign: RYR23VU<br/>Method: HDG_Deriv<br/>Alt: 354.0 ft<br/>Time: 2000-01-01 07:28:32.727000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0702684372098825,41.28085654246319,353.9649981169465</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>RYR26UP</name>
+      <description><![CDATA[Callsign: RYR26UP<br/>Method: HDG_Deriv<br/>Alt: 535.2 ft<br/>Time: 2000-01-01 07:38:00]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.070791559084998,41.280942990185,535.2173992864795</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>RYR2889</name>
+      <description><![CDATA[Callsign: RYR2889<br/>Method: HDG_Deriv<br/>Alt: 239.4 ft<br/>Time: 2000-01-01 06:50:47.602000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075345414508094,41.28258709280199,239.39826326847182</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>RYR28BE</name>
       <description><![CDATA[Callsign: RYR28BE<br/>Method: HDG_Deriv<br/>Alt: 510.1 ft<br/>Time: 2000-01-01 17:21:28.688000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0699695176765673,41.2808627061143,510.0849140096116</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>RYR2SY</name>
+      <description><![CDATA[Callsign: RYR2SY<br/>Method: HDG_Deriv<br/>Alt: 286.3 ft<br/>Time: 2000-01-01 05:44:36.672000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0783603528062757,41.28347484849601,286.33639026893997</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>RYR2VW</name>
+      <description><![CDATA[Callsign: RYR2VW<br/>Method: HDG_Deriv<br/>Alt: 611.0 ft<br/>Time: 2000-01-01 07:55:34.656000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.062760730678645,41.27826426457335,611.0408583987075</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -546,6 +789,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>RYR4WX</name>
+      <description><![CDATA[Callsign: RYR4WX<br/>Method: HDG_Deriv<br/>Alt: 571.5 ft<br/>Time: 2000-01-01 07:04:10.625000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.065003650314371,41.27889515806387,571.5263211413971</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>RYR53EB</name>
       <description><![CDATA[Callsign: RYR53EB<br/>Method: HDG_Deriv<br/>Alt: 428.6 ft<br/>Time: 2000-01-01 23:08:37.727000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -560,6 +812,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.07181576679499,41.28126813582,539.1440235346805</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>RYR63PB</name>
+      <description><![CDATA[Callsign: RYR63PB<br/>Method: HDG_Deriv<br/>Alt: 292.8 ft<br/>Time: 2000-01-01 06:55:23.258000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.073413760983811,41.28181827815691,292.7739170195791</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -663,6 +924,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>RYR98RR</name>
+      <description><![CDATA[Callsign: RYR98RR<br/>Method: HDG_Deriv<br/>Alt: 308.4 ft<br/>Time: 2000-01-01 07:29:52.609000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0728006371414347,41.28148586863048,308.3629441802368</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>RYR9CG</name>
       <description><![CDATA[Callsign: RYR9CG<br/>Method: HDG_Deriv<br/>Alt: 484.4 ft<br/>Time: 2000-01-01 16:27:01.727000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -677,6 +947,15 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.071331186976048,41.28116551532934,457.14125055419885</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SWT7TN</name>
+      <description><![CDATA[Callsign: SWT7TN<br/>Method: HDG_Deriv<br/>Alt: 509.8 ft<br/>Time: 2000-01-01 06:29:13.227000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.078075273462018,41.2828162366127,509.8403621779395</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -726,11 +1005,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>THY1852</name>
+      <description><![CDATA[Callsign: THY1852<br/>Method: HDG_Deriv<br/>Alt: 605.3 ft<br/>Time: 2000-01-01 06:08:42.875000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0675536531736536,41.27951149157934,605.3323868949635</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>TRA36B</name>
       <description><![CDATA[Callsign: TRA36B<br/>Method: HDG_Deriv<br/>Alt: 707.8 ft<br/>Time: 2000-01-01 21:37:13.625000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0633892332750015,41.277991903265,707.8411090148865</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>TRA3T</name>
+      <description><![CDATA[Callsign: TRA3T<br/>Method: HDG_Deriv<br/>Alt: 410.6 ft<br/>Time: 2000-01-01 07:22:37.164000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0728970011177643,41.281404911766465,410.62109922848555</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>TVF32PR</name>
+      <description><![CDATA[Callsign: TVF32PR<br/>Method: HDG_Deriv<br/>Alt: 754.2 ft<br/>Time: 2000-01-01 06:44:16.148000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.066593668125,41.279077134375,754.196154118262</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -762,11 +1068,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG11TT</name>
+      <description><![CDATA[Callsign: VLG11TT<br/>Method: HDG_Deriv<br/>Alt: 432.5 ft<br/>Time: 2000-01-01 05:36:13.359000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.073971398909361,41.28209552964642,432.5068068480208</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG1265</name>
+      <description><![CDATA[Callsign: VLG1265<br/>Method: HDG_Deriv<br/>Alt: 481.5 ft<br/>Time: 2000-01-01 05:06:31.711000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0696953562724523,41.2805569837974,481.45394952253037</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG15NF</name>
       <description><![CDATA[Callsign: VLG15NF<br/>Method: HDG_Deriv<br/>Alt: 593.2 ft<br/>Time: 2000-01-01 16:19:14.430000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.07074136109589,41.28115087224159,593.1970753405719</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG15SY</name>
+      <description><![CDATA[Callsign: VLG15SY<br/>Method: HDG_Deriv<br/>Alt: 585.2 ft<br/>Time: 2000-01-01 05:37:57.250000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0688541468712565,41.280226085721054,585.240396349835</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -798,6 +1131,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG1PT</name>
+      <description><![CDATA[Callsign: VLG1PT<br/>Method: HDG_Deriv<br/>Alt: 410.2 ft<br/>Time: 2000-01-01 05:34:57.453000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0755294280727092,41.282547195194226,410.19813598322406</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG1QC</name>
       <description><![CDATA[Callsign: VLG1QC<br/>Method: HDG_Deriv<br/>Alt: 534.7 ft<br/>Time: 2000-01-01 16:44:04.141000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -807,11 +1149,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG1YW</name>
+      <description><![CDATA[Callsign: VLG1YW<br/>Method: HDG_Deriv<br/>Alt: 360.2 ft<br/>Time: 2000-01-01 05:49:56.297000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075724004118527,41.28285444137948,360.21840922565156</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG200Z</name>
+      <description><![CDATA[Callsign: VLG200Z<br/>Method: HDG_Deriv<br/>Alt: 257.4 ft<br/>Time: 2000-01-01 06:52:39.453000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0758566819472106,41.28276365969871,257.3530290990236</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG20ZE</name>
       <description><![CDATA[Callsign: VLG20ZE<br/>Method: HDG_Deriv<br/>Alt: 560.2 ft<br/>Time: 2000-01-01 20:25:23.930000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.072617246906178,41.28148937248003,560.2295400003873</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG21PG</name>
+      <description><![CDATA[Callsign: VLG21PG<br/>Method: HDG_Deriv<br/>Alt: 430.5 ft<br/>Time: 2000-01-01 06:46:11.953000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075582169624003,41.28274458312998,430.50229139025083</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -834,6 +1203,24 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG23TK</name>
+      <description><![CDATA[Callsign: VLG23TK<br/>Method: HDG_Deriv<br/>Alt: 585.6 ft<br/>Time: 2000-01-01 05:23:42.344000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0730836359402245,41.28171355843586,585.6424403734729</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG2472</name>
+      <description><![CDATA[Callsign: VLG2472<br/>Method: HDG_Deriv<br/>Alt: 530.0 ft<br/>Time: 2000-01-01 05:29:17.930000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0686081835828336,41.28034265577595,529.9912394815021</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG2572</name>
       <description><![CDATA[Callsign: VLG2572<br/>Method: HDG_Deriv<br/>Alt: 586.7 ft<br/>Time: 2000-01-01 17:49:38.070000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -848,6 +1235,24 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.07737148234621,41.28342518088917,435.87059427124115</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG2974</name>
+      <description><![CDATA[Callsign: VLG2974<br/>Method: HDG_Deriv<br/>Alt: 502.1 ft<br/>Time: 2000-01-01 06:34:28.852000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075755880034939,41.28269589132019,502.1108623608451</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG2QW</name>
+      <description><![CDATA[Callsign: VLG2QW<br/>Method: HDG_Deriv<br/>Alt: 580.7 ft<br/>Time: 2000-01-01 05:46:00.625000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0693785950049888,41.28056645868014,580.7413041363621</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -897,11 +1302,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG38HJ</name>
+      <description><![CDATA[Callsign: VLG38HJ<br/>Method: HDG_Deriv<br/>Alt: 541.0 ft<br/>Time: 2000-01-01 05:19:50.625000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075394768142428,41.28263449221115,541.0468001901704</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG3BV</name>
+      <description><![CDATA[Callsign: VLG3BV<br/>Method: HDG_Deriv<br/>Alt: 531.3 ft<br/>Time: 2000-01-01 05:27:58.016000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.071911887943597,41.281394173648614,531.260310743094</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG3DX</name>
       <description><![CDATA[Callsign: VLG3DX<br/>Method: HDG_Deriv<br/>Alt: 538.7 ft<br/>Time: 2000-01-01 18:05:08.664000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0686796277274975,41.280390491857496,538.7342054387015</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG3LK</name>
+      <description><![CDATA[Callsign: VLG3LK<br/>Method: HDG_Deriv<br/>Alt: 579.9 ft<br/>Time: 2000-01-01 05:30:53.797000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0704086897055904,41.28068748963074,579.9127967389633</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -924,11 +1356,47 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG3TC</name>
+      <description><![CDATA[Callsign: VLG3TC<br/>Method: HDG_Deriv<br/>Alt: 485.3 ft<br/>Time: 2000-01-01 05:47:08.508000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0745674502291425,41.282255945103365,485.31970755744</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG3YR</name>
+      <description><![CDATA[Callsign: VLG3YR<br/>Method: HDG_Deriv<br/>Alt: 377.2 ft<br/>Time: 2000-01-01 05:00:36.148000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0742399049501983,41.28208047111554,377.2426934698516</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG44WK</name>
+      <description><![CDATA[Callsign: VLG44WK<br/>Method: HDG_Deriv<br/>Alt: 513.3 ft<br/>Time: 2000-01-01 05:55:27.883000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0725715526197614,41.28163020151197,513.3303154948638</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG454D</name>
       <description><![CDATA[Callsign: VLG454D<br/>Method: HDG_Deriv<br/>Alt: 613.7 ft<br/>Time: 2000-01-01 19:29:56.930000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.067162411259991,41.27967053497999,613.716236521126</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG45PN</name>
+      <description><![CDATA[Callsign: VLG45PN<br/>Method: HDG_Deriv<br/>Alt: 462.1 ft<br/>Time: 2000-01-01 06:21:49.844000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0716767502544906,41.28120775714072,462.09353824098986</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -987,6 +1455,33 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG55PB</name>
+      <description><![CDATA[Callsign: VLG55PB<br/>Method: HDG_Deriv<br/>Alt: 461.0 ft<br/>Time: 2000-01-01 05:32:29.648000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0755964959880244,41.28259214031437,460.99814660690873</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG56ND</name>
+      <description><![CDATA[Callsign: VLG56ND<br/>Method: HDG_Deriv<br/>Alt: 479.9 ft<br/>Time: 2000-01-01 05:33:49.563000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0712509362590485,41.28082966166958,479.8735449585883</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG57RJ</name>
+      <description><![CDATA[Callsign: VLG57RJ<br/>Method: HDG_Deriv<br/>Alt: 431.1 ft<br/>Time: 2000-01-01 06:53:55.383000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0728290208532925,41.281618018632734,431.05837955143994</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG584Q</name>
       <description><![CDATA[Callsign: VLG584Q<br/>Method: HDG_Deriv<br/>Alt: 371.6 ft<br/>Time: 2000-01-01 21:46:16.789000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -1005,11 +1500,29 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG593U</name>
+      <description><![CDATA[Callsign: VLG593U<br/>Method: HDG_Deriv<br/>Alt: 540.0 ft<br/>Time: 2000-01-01 05:18:38.758000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.070635988213574,41.280881323912176,539.966157605944</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG5CF</name>
       <description><![CDATA[Callsign: VLG5CF<br/>Method: HDG_Deriv<br/>Alt: 462.2 ft<br/>Time: 2000-01-01 18:06:28.523000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0721013345019905,41.28161966682022,462.2464620465068</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG5FN</name>
+      <description><![CDATA[Callsign: VLG5FN<br/>Method: HDG_Deriv<br/>Alt: 487.1 ft<br/>Time: 2000-01-01 07:05:42.477000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0723586570734773,41.28152371230885,487.1420087582014</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1041,11 +1554,38 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG5RP</name>
+      <description><![CDATA[Callsign: VLG5RP<br/>Method: HDG_Deriv<br/>Alt: 433.4 ft<br/>Time: 2000-01-01 06:02:07.352000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.074597404134498,41.282313189773355,433.39154551401487</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG5WG</name>
+      <description><![CDATA[Callsign: VLG5WG<br/>Method: HDG_Deriv<br/>Alt: 456.4 ft<br/>Time: 2000-01-01 06:20:13.945000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.076334803732535,41.28302164226796,456.427736338506</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG5WQ</name>
       <description><![CDATA[Callsign: VLG5WQ<br/>Method: HDG_Deriv<br/>Alt: 633.0 ft<br/>Time: 2000-01-01 20:20:16.398000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0698738970325006,41.28031729787,632.9542697420454</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG65MT</name>
+      <description><![CDATA[Callsign: VLG65MT<br/>Method: HDG_Deriv<br/>Alt: 382.6 ft<br/>Time: 2000-01-01 06:23:13.734000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.073299232919162,41.281791001287424,382.6088797850161</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1068,11 +1608,29 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG68LT</name>
+      <description><![CDATA[Callsign: VLG68LT<br/>Method: HDG_Deriv<br/>Alt: 457.2 ft<br/>Time: 2000-01-01 05:42:20.891000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0738813397808196,41.282208749950186,457.2297700019361</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG6FK</name>
       <description><![CDATA[Callsign: VLG6FK<br/>Method: HDG_Deriv<br/>Alt: 486.7 ft<br/>Time: 2000-01-01 19:13:30.391000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.072574632859998,41.28184824976791,486.6883258905398</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG6FZ</name>
+      <description><![CDATA[Callsign: VLG6FZ<br/>Method: HDG_Deriv<br/>Alt: 359.9 ft<br/>Time: 2000-01-01 05:51:40.164000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0740395734880246,41.282034812884234,359.93136203795535</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1086,11 +1644,56 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG6UW</name>
+      <description><![CDATA[Callsign: VLG6UW<br/>Method: HDG_Deriv<br/>Alt: 561.4 ft<br/>Time: 2000-01-01 05:26:22.156000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0705627789121768,41.2810925504491,561.4045099671544</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG6VF</name>
       <description><![CDATA[Callsign: VLG6VF<br/>Method: HDG_Deriv<br/>Alt: 413.4 ft<br/>Time: 2000-01-01 19:05:59.070000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0719611385981063,41.28151788093874,413.4352361941112</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG6VG</name>
+      <description><![CDATA[Callsign: VLG6VG<br/>Method: HDG_Deriv<br/>Alt: 578.7 ft<br/>Time: 2000-01-01 07:07:22.359000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0709589267664654,41.28102003976048,578.6691487159381</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG6ZP</name>
+      <description><![CDATA[Callsign: VLG6ZP<br/>Method: HDG_Deriv<br/>Alt: 528.6 ft<br/>Time: 2000-01-01 06:12:10.563000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.075420252737235,41.282618858244085,528.606272206966</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG700D</name>
+      <description><![CDATA[Callsign: VLG700D<br/>Method: HDG_Deriv<br/>Alt: 539.6 ft<br/>Time: 2000-01-01 06:10:30.695000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.074521591195219,41.28218776661852,539.598116338745</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG73LA</name>
+      <description><![CDATA[Callsign: VLG73LA<br/>Method: HDG_Deriv<br/>Alt: 481.8 ft<br/>Time: 2000-01-01 05:58:03.648000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0777046837799396,41.28332706236527,481.8262534163563</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1113,6 +1716,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG76GZ</name>
+      <description><![CDATA[Callsign: VLG76GZ<br/>Method: HDG_Deriv<br/>Alt: 607.4 ft<br/>Time: 2000-01-01 05:40:44.984000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0766228823207173,41.28283510690737,607.3713402184796</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG77EC</name>
       <description><![CDATA[Callsign: VLG77EC<br/>Method: HDG_Deriv<br/>Alt: 390.0 ft<br/>Time: 2000-01-01 20:16:16.742000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -1122,11 +1734,47 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG7830</name>
+      <description><![CDATA[Callsign: VLG7830<br/>Method: HDG_Deriv<br/>Alt: 447.2 ft<br/>Time: 2000-01-01 05:25:10.234000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0719639225049806,41.28138713498008,447.2280114664575</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG7CV</name>
+      <description><![CDATA[Callsign: VLG7CV<br/>Method: HDG_Deriv<br/>Alt: 513.8 ft<br/>Time: 2000-01-01 07:34:48.242000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0707112498952105,41.280930121412176,513.7789740814917</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG7EY</name>
+      <description><![CDATA[Callsign: VLG7EY<br/>Method: HDG_Deriv<br/>Alt: 470.0 ft<br/>Time: 2000-01-01 05:39:29.125000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0709047950249486,41.28088118403443,469.99845231179256</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG7GN</name>
       <description><![CDATA[Callsign: VLG7GN<br/>Method: HDG_Deriv<br/>Alt: 462.2 ft<br/>Time: 2000-01-01 19:03:03.344000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0711543244610766,41.28117179297904,462.1897260588086</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG7KT</name>
+      <description><![CDATA[Callsign: VLG7KT<br/>Method: HDG_Deriv<br/>Alt: 531.1 ft<br/>Time: 2000-01-01 07:59:54.297000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.069161317432635,41.280506317372755,531.0911197516664</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1149,6 +1797,15 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG84ZE</name>
+      <description><![CDATA[Callsign: VLG84ZE<br/>Method: HDG_Deriv<br/>Alt: 531.4 ft<br/>Time: 2000-01-01 05:48:48.414000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0691955521257475,41.280294866242514,531.3695759213774</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VLG8580</name>
       <description><![CDATA[Callsign: VLG8580<br/>Method: HDG_Deriv<br/>Alt: 435.6 ft<br/>Time: 2000-01-01 17:46:26.352000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -1163,6 +1820,51 @@
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.071866739371258,41.281031340636225,474.1229400758175</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG8QR</name>
+      <description><![CDATA[Callsign: VLG8QR<br/>Method: HDG_Deriv<br/>Alt: 223.3 ft<br/>Time: 2000-01-01 07:13:17.867000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0764513568127514,41.28296462659611,223.34246226541154</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG8VX</name>
+      <description><![CDATA[Callsign: VLG8VX<br/>Method: HDG_Deriv<br/>Alt: 437.5 ft<br/>Time: 2000-01-01 06:14:46.383000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.072878577060878,41.281641915563874,437.54179510341066</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG91MM</name>
+      <description><![CDATA[Callsign: VLG91MM<br/>Method: HDG_Deriv<br/>Alt: 437.1 ft<br/>Time: 2000-01-01 06:04:39.164000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.073251232584832,41.281742786067866,437.0691541756641</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG92CD</name>
+      <description><![CDATA[Callsign: VLG92CD<br/>Method: HDG_Deriv<br/>Alt: 359.3 ft<br/>Time: 2000-01-01 06:33:16.953000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0741414778685248,41.282045465403385,359.26027277805883</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG93DX</name>
+      <description><![CDATA[Callsign: VLG93DX<br/>Method: HDG_Deriv<br/>Alt: 459.9 ft<br/>Time: 2000-01-01 06:27:53.383000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0724406653493004,41.28160979524701,459.892956999792</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>
@@ -1212,6 +1914,24 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>VLG9FC</name>
+      <description><![CDATA[Callsign: VLG9FC<br/>Method: HDG_Deriv<br/>Alt: 508.2 ft<br/>Time: 2000-01-01 07:14:37.797000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.070525737320359,41.28098714806887,508.19704985807107</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>VLG9VG</name>
+      <description><![CDATA[Callsign: VLG9VG<br/>Method: HDG_Deriv<br/>Alt: 482.5 ft<br/>Time: 2000-01-01 05:52:44.086000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0726328457085827,41.28154338760978,482.4892798114372</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>VOE2SA</name>
       <description><![CDATA[Callsign: VOE2SA<br/>Method: HDG_Deriv<br/>Alt: 379.2 ft<br/>Time: 2000-01-01 23:47:14.438000]]></description>
       <styleUrl>#turnPoint</styleUrl>
@@ -1230,11 +1950,47 @@
       </Point>
     </Placemark>
     <Placemark>
+      <name>WMT182</name>
+      <description><![CDATA[Callsign: WMT182<br/>Method: HDG_Deriv<br/>Alt: 561.0 ft<br/>Time: 2000-01-01 07:16:21.672000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0682883283383235,41.28020380472306,561.0205025039843</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>WMT8825</name>
       <description><![CDATA[Callsign: WMT8825<br/>Method: HDG_Deriv<br/>Alt: 455.6 ft<br/>Time: 2000-01-01 22:56:58.719000]]></description>
       <styleUrl>#turnPoint</styleUrl>
       <Point>
         <coordinates>2.0697652872625003,41.2808161572,455.5968603183699</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>WMT95Z</name>
+      <description><![CDATA[Callsign: WMT95Z<br/>Method: HDG_Deriv<br/>Alt: 578.5 ft<br/>Time: 2000-01-01 07:42:39.641000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0695252155375004,41.280524059712505,578.538151964351</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>WZZ17JZ</name>
+      <description><![CDATA[Callsign: WZZ17JZ<br/>Method: HDG_Deriv<br/>Alt: 547.9 ft<br/>Time: 2000-01-01 07:51:03.008000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0645336420300016,41.278716850775,547.9480546149928</coordinates>
+        <altitudeMode>absolute</altitudeMode>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>WZZ521</name>
+      <description><![CDATA[Callsign: WZZ521<br/>Method: HDG_Deriv<br/>Alt: 454.5 ft<br/>Time: 2000-01-01 07:52:18.867000]]></description>
+      <styleUrl>#turnPoint</styleUrl>
+      <Point>
+        <coordinates>2.0724822958291855,41.281656048884464,454.5244284115253</coordinates>
         <altitudeMode>absolute</altitudeMode>
       </Point>
     </Placemark>

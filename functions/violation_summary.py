@@ -253,7 +253,7 @@ def export_summary_to_file(stats: Dict[str, Any], output_path: str):
         f.write("VIOLATION ANALYSIS SUMMARY\n")
         f.write("="*80 + "\n\n")
         
-        f.write(f"Total flight pairs analyzed: {stats['total_pairs']}\n")
+        f.write(f"Total flight pairs analyzed: {stats.get('total_pairs', 0)}\n")
         
         # Section Summary
         if 'section_twr' in stats:

@@ -26,33 +26,95 @@ def _build_icao_to_group(path_class="Inputs/Tabla_Clasificacion_aeronaves.xlsx",
     return icao_to_group  # ej.: {"A320":"HP", "B738":"HP", "AT72":"LP", ...}
 
 
+# def _fallback_group_by_icao_prefix(icao: str) -> str | None:
+#     """
+#     Cobertura para modelos comunes no presentes en la tabla de clasificación.
+#     """
+#     if not icao:
+#         return None
+#     icao = icao.upper().strip()
+#     # Reactores comerciales (HP)
+#     if icao.startswith(("A31", "A32", "A33", "A34", "A35", "A20", "A21")):  # A319/A320/A321/A330/A350/Neo
+#         return "HP"
+#     if icao.startswith(("B73", "B38", "B39", "B78", "B77", "B74")):        # 737/Max/787/777/747
+#         return "HP"
+#     if icao.startswith(("E19", "E17", "E90")):                              # E190/195/E170/175
+#         return "HP"
+#     if icao in {"FA7X", "GLF4", "GLF5", "GLF6", "CL60", "CL35", "CL30", "C56X", "C68A", "C680", "C25C"}:
+#         return "HP"
+#     if icao in {"A339", "A338", "A332", "A333", "B789", "B788", "B78X", "B77W", "B772", "B773"}:
+#         return "HP"
+#     # Turboprop / ligeros (LP)
+#     if icao in {"AT72", "AT76", "DH8A", "DH8B", "DH8C", "DH8D"}:
+#         return "LP"
+#     if icao in {"C200", "C25A", "C25B", "C208", "BN2P", "DA42", "DA62"}:
+#         return "LP"
+#     # Por defecto: si parece ICAO válido con letra + al menos 2 dígitos, asumir HP (reactor)
+#     if re.match(r'^[A-Z]\d{2,}', icao):
+#         return "HP"
+#     return None
+
+
 def _fallback_group_by_icao_prefix(icao: str) -> str | None:
     """
-    Cobertura para modelos comunes no presentes en la tabla de clasificación.
+    Fallback de clasificación basado en los modelos reales presentes en P3_DEP.
+    HP = reactores (comerciales + business jet)
+    LP = turboprop / ligeros
     """
     if not icao:
         return None
+
     icao = icao.upper().strip()
-    # Reactores comerciales (HP)
-    if icao.startswith(("A31", "A32", "A33", "A34", "A35", "A20", "A21")):  # A319/A320/A321/A330/A350/Neo
-        return "HP"
-    if icao.startswith(("B73", "B38", "B39", "B78", "B77", "B74")):        # 737/Max/787/777/747
-        return "HP"
-    if icao.startswith(("E19", "E17", "E90")):                              # E190/195/E170/175
-        return "HP"
-    if icao in {"FA7X", "GLF4", "GLF5", "GLF6", "CL60", "CL35", "CL30", "C56X", "C68A", "C680", "C25C"}:
-        return "HP"
-    if icao in {"A339", "A338", "A332", "A333", "B789", "B788", "B78X", "B77W", "B772", "B773"}:
-        return "HP"
-    # Turboprop / ligeros (LP)
-    if icao in {"AT72", "AT76", "DH8A", "DH8B", "DH8C", "DH8D"}:
+
+    # =========================
+    # LP – Turboprop / ligeros
+    # =========================
+    if icao in {
+        "AT42", "AT43", "AT72", "AT76",   # AT76 no estándar, pero presente en datos
+        "DH8A", "DH8B", "DH8C", "DH8D",
+        "C208", "C200", "BE20",
+        "BN2P", "DA42", "DA62"
+    }:
         return "LP"
-    if icao in {"C200", "C25A", "C25B", "C208", "BN2P", "DA42", "DA62"}:
-        return "LP"
-    # Por defecto: si parece ICAO válido con letra + al menos 2 dígitos, asumir HP (reactor)
-    if re.match(r'^[A-Z]\d{2,}', icao):
+
+    # =========================
+    # HP – Reactores
+    # =========================
+
+    # Airbus
+    if icao.startswith(("A31", "A32", "A33", "A34", "A35", "A38", "A20", "A21")):
         return "HP"
-    return None
+
+    # Boeing
+    if icao.startswith(("B73", "B74", "B75", "B76", "B77", "B78", "B38")):
+        return "HP"
+
+    # Embraer jets
+    if icao.startswith(("E17", "E19", "E90")):
+        return "HP"
+
+    # Bombardier jets
+    if icao.startswith(("CRJ", "BCS")):
+        return "HP"
+
+    # Business jets (Citation, Falcon, Gulfstream, etc.)
+    if (
+        icao.startswith("C25")
+        or icao in {
+            "C525", "C55B", "C56X", "C560", "C680", "C68A",
+            "FA7X", "F2TH", "GLF5", "GL7T",
+            "CL60", "LJ40", "GA7C"
+        }
+    ):
+        return "HP"
+
+    # =========================
+    # Sin clasificar
+    # =========================
+    return "HP"
+
+
+
 
 
 # ---------- Tablas de "misma SID" por pista ----------
@@ -262,6 +324,7 @@ def check_loa_compliance(df_pairs: pd.DataFrame,
         grp = _normalize_group(icao_to_group.get(code))
         if grp is None:
             grp = _fallback_group_by_icao_prefix(code)
+
         return grp
 
     df["engine_group_preceding"] = df["ac_type_preceding"].apply(map_group)

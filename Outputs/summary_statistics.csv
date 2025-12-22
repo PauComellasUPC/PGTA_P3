@@ -1,14 +1,14 @@
 category,subcategory,total_pairs,radar_twr_violations,radar_tma_violations,wake_twr_violations,wake_tma_violations,loa_violations,twr_distance_mean,twr_distance_std,tma_distance_mean,tma_distance_std,pairs_analyzed,radar_violations,wake_violations,violation_pct,count,percentage,mean_distance,min_distance,max_distance,p95_distance,std_distance
-by_runway,LEBL-24L,380.0,8.0,3.0,0.0,0.0,69.0,4.993286764510349,1.4867156922731883,4.99156387312566,1.437305644586773,,,,,,,,,,,
+by_runway,LEBL-24L,394.0,8.0,3.0,0.0,0.0,74.0,4.979374844428653,1.4703937060588026,4.976071971070781,1.421360615817527,,,,,,,,,,,
 by_runway,LEBL-06R,21.0,0.0,0.0,0.0,0.0,0.0,5.75167407767387,1.1171555318806465,5.777374700692154,1.1686586786347457,,,,,,,,,,,
-by_zone,TWR,,,,,,69.0,,,,,401.0,8.0,0.0,1.99501246882793,,,,,,,
-by_zone,TMA,,,,,,,,,,,349.0,3.0,0.0,0.7481296758104738,,,,,,,
-by_violation_type,radar_violation_twr,,,,,,,,,,,,,,,8.0,1.99501246882793,,,,,
-by_violation_type,radar_violation_tma,,,,,,,,,,,,,,,3.0,0.7481296758104738,,,,,
+by_zone,TWR,,,,,,74.0,,,,,415.0,8.0,0.0,1.9277108433734942,,,,,,,
+by_zone,TMA,,,,,,,,,,,361.0,3.0,0.0,0.7228915662650602,,,,,,,
+by_violation_type,radar_violation_twr,,,,,,,,,,,,,,,8.0,1.9277108433734942,,,,,
+by_violation_type,radar_violation_tma,,,,,,,,,,,,,,,3.0,0.7228915662650602,,,,,
 by_violation_type,wake_violation_twr,,,,,,,,,,,,,,,0.0,0.0,,,,,
 by_violation_type,wake_violation_tma,,,,,,,,,,,,,,,0.0,0.0,,,,,
-by_violation_type,loa_violation,,,,,,,,,,,,,,,69.0,17.206982543640898,,,,,
-by_wake_category,Media,,,,,,,,,,,,,,,372.0,,4.853655447032482,2.8213432199504087,10.25674447261167,7.4093106038580085,1.3298073411602929
+by_violation_type,loa_violation,,,,,,,,,,,,,,,74.0,17.83132530120482,,,,,
+by_wake_category,Media,,,,,,,,,,,,,,,386.0,,4.844519545303213,2.8213432199504087,10.25674447261167,7.377060953309498,1.3160686154955392
 by_wake_category,Pesada,,,,,,,,,,,,,,,27.0,,7.386700939489872,5.7094389530457645,9.724363577481252,9.449396400007581,1.1802282020589516
 by_wake_category,Ligera,,,,,,,,,,,,,,,1.0,,3.853357062313704,3.853357062313704,3.853357062313704,3.853357062313704,
 by_wake_category,Super Pesada,,,,,,,,,,,,,,,1.0,,9.38001742046033,9.38001742046033,9.38001742046033,9.38001742046033,

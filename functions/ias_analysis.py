@@ -173,13 +173,13 @@ def get_ias_at_thr(df: pd.DataFrame, thr_lat: float, thr_lon: float,
                  
             elif 'lat' in df.columns and 'lon' in df.columns:
                 within_square = df.apply(lambda row: check_function(row['lat'], row['lon']), axis=1)
-                print(f"  DEBUG: Using 'lat'/'lon' columns, found {within_square.sum()} points in square")
+                # print(f"  DEBUG: Using 'lat'/'lon' columns, found {within_square.sum()} points in square")
             elif 'LAT' in df.columns and 'LON' in df.columns:
                 within_square = df.apply(lambda row: check_function(row['LAT'], row['LON']), axis=1)
-                print(f"  DEBUG: Using 'LAT'/'LON' columns, found {within_square.sum()} points in square")
+                # print(f"  DEBUG: Using 'LAT'/'LON' columns, found {within_square.sum()} points in square")
             else:
                 # No lat/lon columns, fall back to distance method
-                print(f"  DEBUG: No xy/lat/lon columns found in df. Columns: {df.columns.tolist()}")
+                # print(f"  DEBUG: No xy/lat/lon columns found in df. Columns: {df.columns.tolist()}")
                 use_square_area = False
             
             if use_square_area and within_square.any():
@@ -311,11 +311,11 @@ def analyze_flight_ias(df_flight: pd.DataFrame, runway: str, time_despegue: pd.T
     """
     Analyze IAS for a single flight.
     """
-    print(f"  DEBUG: analyze_flight_ias called for runway={runway}, df_flight shape={df_flight.shape}")
+    # print(f"  DEBUG: analyze_flight_ias called for runway={runway}, df_flight shape={df_flight.shape}")
     try:
         # Filter by time_despegue if provided (to avoid taxi data affecting THR calc)
         if time_despegue is not None and pd.notna(time_despegue):
-            print(f"  DEBUG: time_despegue={time_despegue}, df_flight timestamp range: {df_flight['timestamp'].min()} to {df_flight['timestamp'].max()}")
+            # print(f"  DEBUG: time_despegue={time_despegue}, df_flight timestamp range: {df_flight['timestamp'].min()} to {df_flight['timestamp'].max()}")
             
             # Ensure timezones match
             if df_flight['timestamp'].dt.tz is None and time_despegue.tzinfo is not None:
@@ -327,16 +327,16 @@ def analyze_flight_ias(df_flight: pd.DataFrame, runway: str, time_despegue: pd.T
             df_filtered = df_flight[df_flight['timestamp'] >= time_despegue]
             
             if len(df_filtered) < 2:
-                print(f"  WARNING: ATOT filter removed all/most data for {runway}. Reverting to full flight data (Possible Time Mismatch).")
+                # print(f"  WARNING: ATOT filter removed all/most data for {runway}. Reverting to full flight data (Possible Time Mismatch).")
                 # Fallback to full data to ensure we capture the flight if ATOT is wrong
                 # We assume the input df_flight already represents the relevant flight segment.
                 df_filtered = df_flight
             
             df_flight = df_filtered
-            print(f"  DEBUG: After time filter/fallback, df_flight shape={df_flight.shape}")
+            # print(f"  DEBUG: After time filter/fallback, df_flight shape={df_flight.shape}")
             
         if len(df_flight) < 2:
-            print(f"  DEBUG: Skipping - not enough data points ({len(df_flight)})")
+            # print(f"  DEBUG: Skipping - not enough data points ({len(df_flight)})")
             return pd.Series()
 
         # Determine THR coordinates based on runway
@@ -379,7 +379,7 @@ def analyze_flight_ias(df_flight: pd.DataFrame, runway: str, time_despegue: pd.T
         combined = pd.concat([res_850, res_1500, res_3500, res_thr])
         return combined
     except Exception as e:
-        print(f"ERROR analyzing flight (Runway: {runway}): {e}")
+        print(f"ERROR analitzant vol (Pista: {runway}): {e}")
         import traceback
         traceback.print_exc()
         return pd.Series()

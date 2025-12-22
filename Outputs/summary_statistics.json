@@ -1,17 +1,17 @@
 {
-  "total_pairs": 401,
+  "total_pairs": 415,
   "by_runway": {
     "LEBL-24L": {
-      "total_pairs": 380,
+      "total_pairs": 394,
       "radar_twr_violations": 8,
       "radar_tma_violations": 3,
       "wake_twr_violations": 0,
       "wake_tma_violations": 0,
-      "loa_violations": 69,
-      "twr_distance_mean": 4.993286764510349,
-      "twr_distance_std": 1.4867156922731883,
-      "tma_distance_mean": 4.99156387312566,
-      "tma_distance_std": 1.437305644586773
+      "loa_violations": 74,
+      "twr_distance_mean": 4.979374844428653,
+      "twr_distance_std": 1.4703937060588026,
+      "tma_distance_mean": 4.976071971070781,
+      "tma_distance_std": 1.421360615817527
     },
     "LEBL-06R": {
       "total_pairs": 21,
@@ -28,27 +28,27 @@
   },
   "by_zone": {
     "TWR": {
-      "pairs_analyzed": 401,
+      "pairs_analyzed": 415,
       "radar_violations": 8,
       "wake_violations": 0,
-      "loa_violations": 69,
-      "violation_pct": 1.99501246882793
+      "loa_violations": 74,
+      "violation_pct": 1.9277108433734942
     },
     "TMA": {
-      "pairs_analyzed": 349,
+      "pairs_analyzed": 361,
       "radar_violations": 3,
       "wake_violations": 0,
-      "violation_pct": 0.7481296758104738
+      "violation_pct": 0.7228915662650602
     }
   },
   "by_violation_type": {
     "radar_violation_twr": {
       "count": 8,
-      "percentage": 1.99501246882793
+      "percentage": 1.9277108433734942
     },
     "radar_violation_tma": {
       "count": 3,
-      "percentage": 0.7481296758104738
+      "percentage": 0.7228915662650602
     },
     "wake_violation_twr": {
       "count": 0,
@@ -59,18 +59,18 @@
       "percentage": 0.0
     },
     "loa_violation": {
-      "count": 69,
-      "percentage": 17.206982543640898
+      "count": 74,
+      "percentage": 17.83132530120482
     }
   },
   "by_wake_category": {
     "Media": {
-      "count": 372,
-      "mean_distance": 4.853655447032482,
+      "count": 386,
+      "mean_distance": 4.844519545303213,
       "min_distance": 2.8213432199504087,
       "max_distance": 10.25674447261167,
-      "p95_distance": 7.4093106038580085,
-      "std_distance": 1.3298073411602929
+      "p95_distance": 7.377060953309498,
+      "std_distance": 1.3160686154955392
     },
     "Pesada": {
       "count": 27,

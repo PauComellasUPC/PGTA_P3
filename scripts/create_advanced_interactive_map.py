@@ -54,7 +54,7 @@ def create_advanced_interactive_map(
     """
     
     print("\n" + "="*80)
-    print("CREATING ADVANCED INTERACTIVE MAP")
+    print("CREANT MAPA INTERACTIU AVANÇAT")
     print("="*80)
     
     # Create base map
@@ -65,14 +65,14 @@ def create_advanced_interactive_map(
     )
     
     # ===== REFERENCE POINTS =====
-    reference_group = folium.FeatureGroup(name='Reference Points', show=True)
+    reference_group = folium.FeatureGroup(name='Punts de Referència', show=True)
     
     # Airport
     folium.Marker(
         [41.2971, 2.0785],
-        popup='<b>Barcelona El Prat Airport (LEBL)</b>',
+        popup='<b>Aeroport Barcelona El Prat (LEBL)</b>',
         icon=folium.Icon(color='red', icon='plane', prefix='fa'),
-        tooltip='LEBL Airport'
+        tooltip='Aeroport LEBL'
     ).add_to(reference_group)
     
     # DVOR BCN
@@ -90,9 +90,9 @@ def create_advanced_interactive_map(
         
         folium.Marker(
             [monitor_lat, monitor_lon],
-            popup='<b>Noise Monitor</b>',
+            popup='<b>Monitor de Soroll</b>',
             icon=folium.Icon(color='red', icon='volume-up', prefix='fa'),
-            tooltip='Noise Monitor'
+            tooltip='Monitor de Soroll'
         ).add_to(reference_group)
         
         # 1 NM radius circle
@@ -104,7 +104,7 @@ def create_advanced_interactive_map(
             fillOpacity=0.05,
             weight=1,
             dashArray='5, 5',
-            popup='1 NM radius from monitor'
+            popup='Radi de 1 NM des del monitor'
         ).add_to(reference_group)
         
     # RWY 06R Threshold Square (Visual Representation)
@@ -125,8 +125,8 @@ def create_advanced_interactive_map(
         color='orange',
         weight=2,
         opacity=0.8,
-        popup='<b>RWY 06R Threshold Area</b><br>Used for crossing detection',
-        tooltip='RWY 06R THR Area'
+        popup='<b>Àrea del Llindar RWY 06R</b><br>Utilitzada per a detecció de creuament',
+        tooltip='Àrea THR RWY 06R'
     ).add_to(reference_group)
     
     # DVOR/DME BCN R-234 Radial Line
@@ -154,14 +154,14 @@ def create_advanced_interactive_map(
         fill=True,
         fillColor='red',
         fillOpacity=0.7,
-        popup='<b>R-234 Coastline Point</b>',
-        tooltip='R-234 Coast'
+        popup='<b>Punt de Costa R-234</b>',
+        tooltip='Costa R-234'
     ).add_to(reference_group)
     
     reference_group.add_to(m)
     
     # ===== MERGE RADAR WITH PLAN TO GET RUNWAY INFO =====
-    print("\n[1/5] Merging radar data with flight plan...")
+    print("\n[1/5] Fusionant dades de radar amb pla de vol...")
     
     # Normalize callsign columns
     if 'Indicativo' in df_plan.columns:
@@ -175,7 +175,7 @@ def create_advanced_interactive_map(
     )
     
     # ===== FILTER BY START POINT LOCATION =====
-    print("\n  Filtering flights by start point location...")
+    print("\n  Filtrant vols per ubicació del punt d'inici...")
     
     # Get first point for each flight (start point)
     first_points = df_radar_merged.groupby('callsign').first().reset_index()
@@ -194,8 +194,8 @@ def create_advanced_interactive_map(
         else:
             invalid_callsigns.append(callsign)
     
-    print(f"  Valid start points: {len(valid_callsigns)} flights")
-    print(f"  Invalid start points (filtered out): {len(invalid_callsigns)} flights")
+    print(f"  Punts d'inici vàlids: {len(valid_callsigns)} vols")
+    print(f"  Punts d'inici invàlids (filtrats): {len(invalid_callsigns)} vols")
     
     # Filter radar data to only include flights with valid start points
     df_radar_merged = df_radar_merged[df_radar_merged['callsign'].isin(valid_callsigns)]
